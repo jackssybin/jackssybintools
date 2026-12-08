@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="OSSU 核心编程中文学习导航，覆盖 Python 入门、系统化程序设计、面向对象、软件架构、先修自测和项目验收，附 Markdown/PDF。"><link rel="canonical" href="https://tools.jackssybin.cn/topics/cs-programming-roadmap/">
+<meta property="og:type" content="article"><meta property="og:title" content="计算机科学入门与核心编程：课程顺序和项目验收｜日拱资料馆"><meta property="og:description" content="OSSU 核心编程中文学习导航，覆盖 Python 入门、系统化程序设计、面向对象、软件架构、先修自测和项目验收，附 Markdown/PDF。"><meta property="og:url" content="https://tools.jackssybin.cn/topics/cs-programming-roadmap/"><meta property="og:image" content="https://tools.jackssybin.cn/assets/topics/cs-programming-roadmap-cover.svg">
+<title>计算机科学入门与核心编程：课程顺序和项目验收｜日拱资料馆</title><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/assets/topic.css"><link rel="stylesheet" href="/assets/topic-table.css"><script src="/assets/site.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "计算机科学入门与核心编程学习路线", "description": "OSSU 核心编程中文学习导航，覆盖 Python 入门、系统化程序设计、面向对象、软件架构、先修自测和项目验收，附 Markdown/PDF。", "datePublished": "2026-12-01T00:00:00+08:00", "dateModified": "2026-12-01T00:00:00+08:00", "inLanguage": "zh-CN", "mainEntityOfPage": "https://tools.jackssybin.cn/topics/cs-programming-roadmap/", "url": "https://tools.jackssybin.cn/topics/cs-programming-roadmap/", "image": ["https://tools.jackssybin.cn/assets/topics/cs-programming-roadmap-cover.svg"], "author": {"@type": "Organization", "name": "日拱资料馆"}, "publisher": {"@type": "Organization", "name": "日拱资料馆"}, "license": "https://github.com/ossu/computer-science/blob/8f8272b1d378d31494240aa1d667aa6b045c6552/LICENSE", "isBasedOn": "https://github.com/ossu/computer-science/tree/8f8272b1d378d31494240aa1d667aa6b045c6552"}</script></head>
+<body data-resource="cs-programming-roadmap"><header class="site-header"><a class="brand" href="/">日拱资料馆</a><nav><a href="/resources/">全部资料</a><a href="/topics/">专题导读</a><a href="/about.html">关于</a><a href="https://jackssybin.cn/topics/open-source-review.html">开源实测</a><a href="https://jackssybin.cn/services/">服务与合作</a><a href="/life/">人生指南</a></nav></header>
+<main class="shell topic-shell"><section class="topic-hero"><p class="eyebrow">CURATED GUIDE · 固定上游版本</p><h1>计算机科学入门与核心编程学习路线</h1><p class="lead-text">将 OSSU 入门与核心编程课程整理成自测、课程顺序、持续项目和设计验收路线。</p>
+<img class="topic-cover" src="https://tools.jackssybin.cn/assets/topics/cs-programming-roadmap-cover.svg" alt="计算机科学入门与核心编程学习路线封面" width="800" height="420" decoding="async">
+<div class="actions"><a class="button" href="/download/cs-programming-roadmap/">获取 Markdown / PDF</a><a class="button secondary-light" href="/resources/cs-programming-roadmap/">来源与许可</a></div></section>
+<article class="topic-content"><blockquote>这份导览把 OSSU 的 Intro CS 与 Core programming 转成一条可验收的学习主线。重点不是学完多少种语言，而是逐步获得问题拆解、系统化设计、测试、对象建模和架构取舍能力。</blockquote>
+<h2 id="section-1">先确认这条路线是否适合你</h2>
+<p>这条路线适合零基础自学者、会写脚本但缺少设计训练的开发者，以及希望补程序设计基础的在职工程师。它已经从事过多年开发并不等于可以全部跳过，是否跳级要看能否独立完成下表任务。</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">自测任务</th><th scope="col">可以进入下一阶段的证据</th><th scope="col">常见假象</th></tr></thead><tbody><tr><td>写一个小程序</td><td>能说明输入、输出、约束并处理异常输入</td><td>跟着视频逐行敲完</td></tr><tr><td>为一个函数设计测试</td><td>先写边界与反例，再实现函数</td><td>只验证一个正常样例</td></tr><tr><td>修改既有项目</td><td>能读懂结构、定位影响范围并补回归测试</td><td>只靠全局搜索替换</td></tr><tr><td>解释一次设计取舍</td><td>能比较两个方案的复杂度和维护成本</td><td>只报设计模式名称</td></tr></tbody></table></div>
+<p>完整的阶段地图见本站<a href="https://tools.jackssybin.cn/topics/computer-science-roadmap/" target="_blank" rel="noopener noreferrer">计算机科学自学路线</a>。如果还没有掌握终端、Git 和编辑器调试，先补工具基础，不必为此暂停编程练习。</p>
+<h2 id="section-2">课程主线与参考投入</h2>
+<p>下表周期和每周投入来自 OSSU 固定版本，用于安排学习计划，不是完成承诺。课程页面、开课方式和费用可能变化，以原平台为准。</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">阶段</th><th scope="col">课程入口</th><th scope="col">参考投入</th><th scope="col">本路线要求的产出</th></tr></thead><tbody><tr><td>入门计算与 Python</td><td><a href="https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/material-by-lecture/" target="_blank" rel="noopener noreferrer">MIT 6.100L 课程材料</a></td><td>14 周，每周 6–10 小时</td><td>独立小程序、练习记录和问题集复盘</td></tr><tr><td>系统化程序设计</td><td><a href="https://github.com/ossu/computer-science/blob/8f8272b1d378d31494240aa1d667aa6b045c6552/coursepages/spd/README.md" target="_blank" rel="noopener noreferrer">Systematic Program Design 导览</a></td><td>13 周，每周 8–10 小时</td><td>数据定义、设计步骤、示例与测试</td></tr><tr><td>类与交互设计</td><td><a href="https://github.com/ossu/computer-science/blob/8f8272b1d378d31494240aa1d667aa6b045c6552/coursepages/class-based/README.md" target="_blank" rel="noopener noreferrer">Class-based Program Design 导览</a></td><td>13 周，每周 5–10 小时</td><td>类职责、状态约束和交互测试</td></tr><tr><td>面向对象设计</td><td><a href="https://course.ccs.neu.edu/cs3500f19/" target="_blank" rel="noopener noreferrer">Object-Oriented Design</a></td><td>13 周，每周 5–10 小时</td><td>可扩展模型、接口边界和设计说明</td></tr><tr><td>软件架构</td><td><a href="https://www.coursera.org/learn/software-architecture" target="_blank" rel="noopener noreferrer">Software Architecture</a></td><td>4 周，每周 2–5 小时</td><td>架构图、备选方案与取舍记录</td></tr></tbody></table></div>
+<p>不要因为周期相加而一次性报满所有课程。每阶段只保留一门主课，延续同一个练习项目；当下一阶段持续依赖答案或无法解释旧作业时，先回补而不是继续堆新课。</p>
+<h2 id="section-3">阶段一：用程序表达问题</h2>
+<p>入门阶段需要理解计算、基本数据结构和算法，同时建立调试习惯。语言语法只是表达工具，提交前必须能够回答“问题是什么、数据如何变化、怎样知道结果正确”。</p>
+<ul><li>把需求写成输入、输出、前置条件和失败情况，再选择语言结构。</li><li>为循环写不变量，为递归写终止条件、子问题和返回结果。</li><li>保留最小复现，不用复制答案替代定位错误。</li><li>每完成一个问题集，记录一个错误假设及以后如何提前发现。</li></ul>
+<p><strong>阶段验收</strong>：不看教程完成一个包含输入校验、函数拆分和自动化测试的小程序，并能解释至少三个边界测试。</p>
+<h2 id="section-4">阶段二：建立系统化设计步骤</h2>
+<p>系统化程序设计的价值是让设计过程可重复。面对陌生问题时，先描述数据，再写函数目的、示例和测试，最后实现并复查，而不是直接陷入代码细节。</p>
+<ol><li>写出数据定义及其可能状态，区分必填、可选和互斥情况。</li><li>用示例表达行为，包括最小输入、空集合、重复值和失败分支。</li><li>将大函数拆成单一职责的小函数，命名说明目的而不是实现步骤。</li><li>重构时保留行为测试，让结构变化可以被验证。</li></ol>
+<p><strong>阶段验收</strong>：同一个需求先生成设计草稿和测试，再实现代码；评审者只看草稿也能判断遗漏。</p>
+<h2 id="section-5">阶段三：类、对象与可扩展设计</h2>
+<p>进入类设计后，重点从单个函数转到对象职责和交互。封装不是把字段全部设为私有，继承也不是减少重复代码的默认工具。</p>
+<ul><li>每个类写清负责什么、不负责什么，以及状态何时有效。</li><li>公开方法表达业务行为，避免外部代码依赖内部容器和偶然顺序。</li><li>用组合还是继承，要看替换关系和多态需求，而不是代码行数。</li><li>对对象交互写测试，覆盖状态转换、协作者失败和重复调用。</li></ul>
+<p><strong>阶段验收</strong>：为一个已有程序增加新需求时，只修改明确边界内的代码，并用测试证明旧行为未回归。</p>
+<h2 id="section-6">阶段四：从对象设计走向架构</h2>
+<p>架构阶段关注模块边界、依赖方向、数据所有权和演进成本。图画得复杂不等于架构完整，必须说明约束、备选方案和失败处理。</p>
+<ul><li>给出系统上下文、核心模块和外部依赖，标清同步与异步边界。</li><li>至少比较两个方案，例如单体模块化与提前拆分服务。</li><li>记录性能、可靠性、安全和团队维护成本，不只列优点。</li><li>保留架构决策记录，说明什么证据出现时需要重新评估。</li></ul>
+<p><strong>阶段验收</strong>：完成一份一页架构说明，包含范围、非目标、两个方案、最终选择、风险和验证方法。</p>
+<h2 id="section-7">用一个项目串联全部阶段</h2>
+<p>可以持续迭代一个图书借阅、课程安排或任务管理程序。入门阶段只做命令行和内存数据；系统化设计阶段补数据定义与测试；对象阶段拆清实体和服务；架构阶段再考虑持久化、接口和部署。</p>
+<p>不要在每个阶段重写一个全新展示品。保留提交历史和重构记录，才能证明设计能力确实增长。需要项目灵感时，可配合本站<a href="https://tools.jackssybin.cn/topics/project-based-learning-guide/)和[从零实现项目导航](https://tools.jackssybin.cn/topics/build-your-own-x-guide/" target="_blank" rel="noopener noreferrer">项目驱动编程</a>，但不要同时铺开多个大型项目。</p>
+<h2 id="section-8">完成前的总验收</h2>
+<ul><li>能独立澄清需求，写出数据、行为、边界和非目标。</li><li>能先设计测试，再实现和重构，不依赖复制答案。</li><li>能解释模块职责、对象状态、接口和依赖方向。</li><li>能比较至少两个设计或架构方案，并说明取舍依据。</li><li>有一个持续迭代的项目，包含 README、自动化测试和复盘记录。</li></ul>
+<h2 id="section-9">来源、版本与许可</h2>
+<ul><li>上游项目：<a href="https://github.com/ossu/computer-science/tree/8f8272b1d378d31494240aa1d667aa6b045c6552" target="_blank" rel="noopener noreferrer">ossu/computer-science 固定版本</a>。</li><li>课程范围：<a href="https://github.com/ossu/computer-science/blob/8f8272b1d378d31494240aa1d667aa6b045c6552/README.md#intro-cs" target="_blank" rel="noopener noreferrer">Intro CS</a>与<a href="https://github.com/ossu/computer-science/blob/8f8272b1d378d31494240aa1d667aa6b045c6552/README.md#core-programming" target="_blank" rel="noopener noreferrer">Core programming</a>。</li><li>固定 Commit：<code>8f8272b1d378d31494240aa1d667aa6b045c6552</code>。</li><li>上游版权：Copyright (c) 2015-2023 Open Source Society University；上游采用 <a href="https://github.com/ossu/computer-science/blob/8f8272b1d378d31494240aa1d667aa6b045c6552/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>。</li></ul>
+<p>本文依据固定版本重新编写自测、学习顺序、项目主线和验收标准，不复制外部课程正文、作业或答案。各课程、教材和平台分别遵循自己的许可、费用与公开提交规则。</p></article><section class="topic-download"><h2>离线保存这份精选导览</h2><p>关注公众号「日拱一卒」，发送口令「编程基础」，按提示验证后下载 Markdown 或 PDF。</p><a class="button" href="/download/cs-programming-roadmap/">前往下载</a></section></main>
+<footer class="site-footer">真跑通，才推荐 · 来源与许可见各资料页</footer></body></html>

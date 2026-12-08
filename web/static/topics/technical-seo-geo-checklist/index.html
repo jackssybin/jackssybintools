@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="技术网站 SEO/GEO 清单：修复 canonical、Sitemap、lastmod、robots 与重复页，增加关键事实表和 FAQ，并建立搜索及 AI 引用度量闭环。"><link rel="canonical" href="https://tools.jackssybin.cn/topics/technical-seo-geo-checklist/">
+<meta property="og:type" content="article"><meta property="og:title" content="技术网站 SEO 与 GEO 实施清单 v1.0：抓取、抽取与验收｜日拱资料馆"><meta property="og:description" content="技术网站 SEO/GEO 清单：修复 canonical、Sitemap、lastmod、robots 与重复页，增加关键事实表和 FAQ，并建立搜索及 AI 引用度量闭环。"><meta property="og:url" content="https://tools.jackssybin.cn/topics/technical-seo-geo-checklist/"><meta property="og:image" content="https://tools.jackssybin.cn/assets/topics/technical-seo-geo-checklist-cover.svg">
+<title>技术网站 SEO 与 GEO 实施清单 v1.0：抓取、抽取与验收｜日拱资料馆</title><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/assets/topic.css"><link rel="stylesheet" href="/assets/topic-table.css"><script src="/assets/site.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "技术网站 SEO 与 GEO 实施清单 v1.0", "description": "技术网站 SEO/GEO 清单：修复 canonical、Sitemap、lastmod、robots 与重复页，增加关键事实表和 FAQ，并建立搜索及 AI 引用度量闭环。", "datePublished": "2026-11-25T00:00:00+08:00", "dateModified": "2026-11-25T00:00:00+08:00", "inLanguage": "zh-CN", "mainEntityOfPage": "https://tools.jackssybin.cn/topics/technical-seo-geo-checklist/", "url": "https://tools.jackssybin.cn/topics/technical-seo-geo-checklist/", "image": ["https://tools.jackssybin.cn/assets/topics/technical-seo-geo-checklist-cover.svg"], "author": {"@type": "Organization", "name": "日拱资料馆"}, "publisher": {"@type": "Organization", "name": "日拱资料馆"}, "license": "https://tools.jackssybin.cn/topics/technical-seo-geo-checklist/"}</script></head>
+<body data-resource="technical-seo-geo-checklist"><header class="site-header"><a class="brand" href="/">日拱资料馆</a><nav><a href="/resources/">全部资料</a><a href="/topics/">专题导读</a><a href="/about.html">关于</a><a href="https://jackssybin.cn/topics/open-source-review.html">开源实测</a><a href="https://jackssybin.cn/services/">服务与合作</a><a href="/life/">人生指南</a></nav></header>
+<main class="shell topic-shell"><section class="topic-hero"><p class="eyebrow">ORIGINAL GUIDE · 本站原创</p><h1>技术网站 SEO 与 GEO 实施清单 v1.0</h1><p class="lead-text">面向技术博客、文档站与资料站的 SEO/GEO 清单，覆盖规范 URL、真实 lastmod、内容抽取、结构化数据和度量闭环。</p>
+<img class="topic-cover" src="https://tools.jackssybin.cn/assets/topics/technical-seo-geo-checklist-cover.svg" alt="技术网站 SEO 与 GEO 实施清单 v1.0封面" width="800" height="420" decoding="async">
+<div class="actions"><a class="button" href="/download/technical-seo-geo-checklist/">获取 Markdown / PDF</a><a class="button secondary-light" href="/resources/technical-seo-geo-checklist/">来源与许可</a></div></section>
+<article class="topic-content"><p>更新日期：2026-11-25。适合维护技术博客、文档站、开源项目站和资料下载站的开发者与内容运营者。</p>
+<p>这里的 GEO 指 Generative Engine Optimization，即让生成式搜索与 AI 助手更容易理解、抽取和引用内容，不是地理位置优化。本清单依据 jackssybin.cn 与 tools.jackssybin.cn 的源码审计整理，记录可验证的工程动作，不承诺排名、收录量或 AI 引用次数。</p>
+<h2 id="section-1">先分清 SEO 与 GEO 各自解决什么</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">层面</th><th scope="col">要解决的问题</th><th scope="col">推荐动作</th><th scope="col">验收证据</th></tr></thead><tbody><tr><td>抓取</td><td>爬虫能否拿到正确页面</td><td>检查状态码、robots、canonical 和内部链接</td><td>目标页返回 200，测试页不进入公开索引</td></tr><tr><td>索引</td><td>搜索引擎选择哪个 URL</td><td>一个内容保留一个可索引 URL，Sitemap 只提交该 URL</td><td>canonical、Sitemap 与站内链接指向一致</td></tr><tr><td>理解</td><td>页面主题、作者和日期是否明确</td><td>提供清晰标题、摘要、真实日期和可见正文</td><td>页面源码与结构化数据字段一致</td></tr><tr><td>抽取</td><td>AI 能否找到直接答案和关键事实</td><td>使用问题式小标题、关键事实表、步骤和 FAQ</td><td>不看上下文也能单独理解每个答案块</td></tr><tr><td>验证</td><td>优化是否产生真实变化</td><td>对比收录、查询、抓取日志和引用来源</td><td>有日期、URL、查询词或日志记录，不凭感觉判断</td></tr></tbody></table></div>
+<p>SEO 与 GEO 不是两套互相替代的工作。抓取失败、重复 URL、错误状态码和误导性日期会先损害基础可见性；只添加 <code>llms.txt</code> 或结构化数据，不能修复这些工程问题。</p>
+<h2 id="section-2">P0：先修机器可以判定的硬错误</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">检查项</th><th scope="col">正确做法</th><th scope="col">常见误区</th><th scope="col">完成标准</th></tr></thead><tbody><tr><td>canonical</td><td>正文、资料卡和下载页按职责确定唯一索引页</td><td>两个近重复页都声明自己为 canonical</td><td>近重复页指向同一正文 URL</td></tr><tr><td>Sitemap</td><td>只提交希望索引的规范 URL</td><td>同时提交正文页、资料卡和带参数 URL</td><td>每个规范 URL 只出现一次</td></tr><tr><td>lastmod</td><td>使用正文或对应资源版本的真实修改日期</td><td>每次构建都刷新成全站当前时间</td><td>旧内容日期不会被重新构建改变</td></tr><tr><td>中文 URL</td><td>输出合法百分号编码，再做 XML 转义</td><td>只做 HTML 转义，直接输出裸中文或裸 &amp;</td><td>XML 可解析，URL 与站内链接一致</td></tr><tr><td>目录页</td><td>为重要目录提供可读索引或明确跳转</td><td>目录存在但没有索引文件，返回 403</td><td>用户和爬虫得到 200 索引或有意图的 301</td></tr><tr><td>robots</td><td>只屏蔽永远不需要抓取的搜索和后台端点</td><td>用 Disallow 代替页面级 noindex</td><td>规则与页面用途一致，没有误拦正文</td></tr><tr><td>内部链接</td><td>列表、首页和相关推荐优先链接规范正文</td><td>canonical 指向正文，但所有卡片仍链向重复页</td><td>主要入口与 canonical 方向一致</td></tr></tbody></table></div>
+<h3 id="section-3">一个内容只保留一个可索引正文</h3>
+<p>资料站常有 <code>/resources/example/</code> 资料卡和 <code>/topics/example/</code> 全文。两者可以都保留，因为资料卡负责口令、文件和许可，全文负责阅读；但应让资料卡 canonical 指向全文，Sitemap 只收全文，主要卡片链接也指向全文。资料卡的下载按钮仍然保留，不影响交付。</p>
+<p>canonical 只是搜索引擎参考信号，不是重定向，也不会自动消除重复内容。若两个 URL 内容完全一样且没有独立用途，优先考虑 301；若都有用户价值，再使用 canonical、Sitemap 和内部链接共同表达主版本。</p>
+<h3 id="section-4">lastmod 必须能解释来源</h3>
+<p>每个 <code>lastmod</code> 都应能回答“哪一天哪部分正文发生变化”。推荐使用人工维护的文章 <code>lastmod</code>、专题清单中的 <code>versionDate</code> 或固定资源版本的更新时间。没有可信日期时宁可省略，也不要回落到构建时间、文件 mtime 或全站统一日期。</p>
+<h3 id="section-5">robots 与 noindex 不要混用</h3>
+<p>需要让搜索引擎读取页面级 <code>noindex</code> 时，页面必须可抓取。搜索接口、后台和内部 JSON 可以通过 robots 减少无意义抓取；公开正文不要因为短期未收录就反复修改 robots。每次修改后同时检查 robots 文本、页面 meta、HTTP 状态和 Sitemap。</p>
+<h2 id="section-6">P1：把正文做成可抽取的答案单元</h2>
+<p>GEO 的重点不是堆砌“AI 友好”标签，而是让事实、条件、步骤和证据容易被准确摘录。</p>
+<h3 id="section-7">关键事实放在可见正文中</h3>
+<p>每篇教程开头先给适用范围、测试环境、版本、实际结果和限制。对比表必须有真实表头，步骤必须带验收结果。本站构建器已支持把标准 Markdown 管道表同时渲染为 HTML <code>&lt;table&gt;</code> 和 PDF 表格，避免正文看似表格、输出却成为普通段落。</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">内容块</th><th scope="col">推荐写法</th><th scope="col">不推荐写法</th></tr></thead><tbody><tr><td>测试结论</td><td>写明本机实测、源码拆解或仅文档阅读</td><td>把作者演示写成本站已经跑通</td></tr><tr><td>版本</td><td>记录 Commit、发布日期或资料版本</td><td>只写“最新版”</td></tr><tr><td>成本</td><td>区分免费代码、模型 API、人工和未知项</td><td>因未调用付费 API 就宣称总成本为零</td></tr><tr><td>教程步骤</td><td>每一步包含命令、预期输出和失败处理</td><td>只有功能介绍，没有可验收动作</td></tr><tr><td>限制</td><td>明确不支持的平台、素材许可和数据缺口</td><td>只列优点，把未知项补成估计值</td></tr></tbody></table></div>
+<h3 id="section-8">FAQ 回答真实问题</h3>
+<p>FAQ 应来自搜索词、评论、公众号咨询或实际报错。每个答案先直接回应，再补条件和限制，通常 80–180 字即可。FAQ 必须在页面上可见；如果输出 <code>FAQPage</code> JSON-LD，问题与答案要和可见内容一致，不能添加隐藏的营销问答。</p>
+<h3 id="section-9">结构化数据只描述页面已有内容</h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">类型</th><th scope="col">适用页面</th><th scope="col">上线前检查</th></tr></thead><tbody><tr><td>Article</td><td>原创文章、专题和教程</td><td>headline、author、datePublished、dateModified 与正文一致</td></tr><tr><td>BreadcrumbList</td><td>有真实层级的内容页</td><td>与可见面包屑一致，不输出空层级或程序目录名</td></tr><tr><td>FAQPage</td><td>含真实可见 FAQ 的页面</td><td>不保证富结果，不复制其他页面问答</td></tr><tr><td>HowTo</td><td>确有顺序步骤和材料的教程</td><td>不把一个步骤的说明文强行标成 HowTo</td></tr><tr><td>ItemList</td><td>真实列表或目录页</td><td>列表项目、顺序和 URL 与页面一致</td></tr></tbody></table></div>
+<p><code>sameAs</code> 可以帮助说明作者或组织身份，但应只填写本人或本组织控制的公开档案。<code>wordCount</code>、<code>about</code> 和 <code>isAccessibleForFree</code> 等字段也应可从页面或真实业务规则验证，不为“字段齐全”而填造数据。</p>
+<h3 id="section-10">llms.txt 只是实验性补充</h3>
+<p>可以在根目录提供简短的 <code>llms.txt</code>，列出重要栏目、规范 URL 和一句话说明，帮助支持该约定的工具发现内容。它不是主流搜索引擎排名开关，也不能替代 robots、Sitemap、内部链接、正文质量或服务端可访问性。先完成 P0，再考虑维护成本。</p>
+<h2 id="section-11">P2：建立能复盘的度量闭环</h2>
+<p>不要只看流量总数。按 URL、内容类型和入口拆分，至少每月记录一次基线与变化。</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">观察面</th><th scope="col">记录内容</th><th scope="col">可用于回答的问题</th></tr></thead><tbody><tr><td>百度搜索资源平台</td><td>抓取、索引、异常 URL 与已提交 Sitemap</td><td>中文搜索抓取是否改善，哪些 URL 仍异常</td></tr><tr><td>Google Search Console</td><td>网页索引、查询、展示、点击和抓取统计</td><td>哪些查询带来展示，规范 URL 是否被接受</td></tr><tr><td>Bing Webmaster Tools</td><td>索引、爬取与 URL 检查信息</td><td>Bing 生态中的发现与索引是否存在阻碍</td></tr><tr><td>自有访问日志</td><td>状态码、抓取时间、User-Agent、请求路径</td><td>搜索爬虫和部分 AI Bot 实际抓了什么</td></tr><tr><td>AI 引用抽测</td><td>固定问题、回答日期、引用 URL 和原文截图</td><td>是否被引用，以及引用是否准确</td></tr></tbody></table></div>
+<p><code>site:</code> 查询适合抽样，不应作为精确收录总数。AI 回答存在个性化和波动，固定问题抽测也只能作为样本，不应把单次回答写成确定收益。日志中的 GPTBot、ClaudeBot、PerplexityBot 等请求只证明抓取，不证明训练采用、回答引用或商业转化。</p>
+<h2 id="section-12">七天执行顺序</h2>
+<ol><li>第 1 天：导出公开 URL 清单，记录状态码、canonical、robots、Sitemap 和当前索引基线。</li><li>第 2 天：确定正文、资料卡、下载页和测试页职责，处理近重复 URL 与内部链接。</li><li>第 3 天：修 Sitemap 编码、真实 lastmod、目录 403 和错误 robots 规则，并加入自动测试。</li><li>第 4 天：抽查结构化数据，清理程序目录名、空面包屑和与正文不一致的字段。</li><li>第 5 天：给优先页面补关键事实表、适用边界、FAQ 和来源，不为数量批量生成薄内容。</li><li>第 6 天：发布并验证线上源码、XML、状态码、下载功能和既有归因链接，保留回滚点。</li><li>第 7 天：提交站长平台，建立月度记录表；后续按相同问题集观察搜索与 AI 引用变化。</li></ol>
+<h2 id="section-13">本站回归检查示例</h2>
+<p>以下命令用于这份资料对应的 Go 与 Python 项目。其他网站应换成自己的构建和检查命令。</p>
+<pre><code>python scripts/build_topics.py
+$env:GOTMPDIR=(Resolve-Path var/tmp).Path
+go test -count=1 -p=1 ./...
+go vet -p=1 ./...
+go build -p=1 ./cmd/...</code></pre>
+<p>构建后至少自动断言：Sitemap 无裸中文、同一 URL 不重复、专题与资料卡不成对提交、<code>lastmod</code> 不等于本次构建时间、资料卡 canonical 指向专题、<code>/topics/</code> 有可读索引、robots 没有误拦公开正文。</p>
+<h2 id="section-14">常见问题</h2>
+<h3 id="section-15">做了 GEO 就会被 AI 引用吗</h3>
+<p>不会。GEO 只能改善内容可访问性、语义清晰度和证据可抽取性。是否引用还受查询意图、索引覆盖、来源可信度、模型产品和实时检索策略影响。</p>
+<h3 id="section-16">页面越短越容易被 AI 抽取吗</h3>
+<p>没有这一通用规则。完整教程可以很长，但每个小节应有明确问题、直接答案和上下文边界。删除必要的版本、条件和限制，反而更容易产生错误摘录。</p>
+<h3 id="section-17">FAQPage 或 HowTo 能带来富结果吗</h3>
+<p>不能保证。结构化数据帮助机器理解符合类型的内容，展示资格由搜索平台判断。只为获取富结果而添加不相关标记，不应作为实施目标。</p>
+<h3 id="section-18">可以把所有旧文的 lastmod 改成今天吗</h3>
+<p>不建议。只有正文发生可说明的实质修改时才更新对应页面。全站统一刷新会降低日期可信度，也让后续审计无法判断真实变更。</p>
+<h3 id="section-19">llms.txt 和 robots.txt 应该先做哪个</h3>
+<p>先保证 robots、状态码、canonical、Sitemap 和正文可访问性正确。<code>llms.txt</code> 是补充发现入口，优先级低于这些基础项。</p>
+<h2 id="section-20">来源与版本记录</h2>
+<ul><li>审计对象：<code>jackssybinIndex/</code> Hugo 主站源码，以及 <code>cmd/</code>、<code>internal/</code>、<code>scripts/</code>、<code>web/</code> 资料馆源码。</li><li>实施原则：本机实测与源码拆解分开表述；缺失数据保持未知；公开正文、Markdown 和 PDF 使用同一份内容源。</li><li>v1.0（2026-11-25）：首次发布，覆盖抓取、索引、内容抽取、结构化数据、度量闭环与七天执行顺序。</li></ul></article><section class="topic-download"><h2>离线保存这份精选导览</h2><p>关注公众号「日拱一卒」，发送口令「SEO优化」，按提示验证后下载 Markdown 或 PDF。</p><a class="button" href="/download/technical-seo-geo-checklist/">前往下载</a></section></main>
+<footer class="site-footer">真跑通，才推荐 · 来源与许可见各资料页</footer></body></html>

@@ -1,0 +1,16 @@
+[Unit]
+Description=Jackssybin Tools SQLite Online Backup
+
+[Service]
+Type=oneshot
+User=tools
+Group=tools
+WorkingDirectory=/opt/tools
+Environment=TOOLS_DB_PATH=/var/lib/tools/data/tools.db
+Environment=TOOLS_BACKUP_DIR=/var/lib/tools/backups
+ExecStart=/opt/tools/tools-backup
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/tools

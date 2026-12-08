@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="精选 6 个编程实战项目，覆盖 Flask、Django、原生 JavaScript、Spring Boot 和 Gin，附测试与交付清单、Markdown/PDF。"><link rel="canonical" href="https://tools.jackssybin.cn/topics/project-based-learning-guide/">
+<meta property="og:type" content="article"><meta property="og:title" content="项目驱动编程：Python、JavaScript、Java、Go 实战清单｜日拱资料馆"><meta property="og:description" content="精选 6 个编程实战项目，覆盖 Flask、Django、原生 JavaScript、Spring Boot 和 Gin，附测试与交付清单、Markdown/PDF。"><meta property="og:url" content="https://tools.jackssybin.cn/topics/project-based-learning-guide/"><meta property="og:image" content="https://tools.jackssybin.cn/assets/topics/project-based-learning-guide-cover.svg">
+<title>项目驱动编程：Python、JavaScript、Java、Go 实战清单｜日拱资料馆</title><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/assets/topic.css"><link rel="stylesheet" href="/assets/topic-table.css"><script src="/assets/site.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "项目驱动编程：分语言实战清单", "description": "精选 6 个编程实战项目，覆盖 Flask、Django、原生 JavaScript、Spring Boot 和 Gin，附测试与交付清单、Markdown/PDF。", "datePublished": "2026-11-14T00:00:00+08:00", "dateModified": "2026-11-14T00:00:00+08:00", "inLanguage": "zh-CN", "mainEntityOfPage": "https://tools.jackssybin.cn/topics/project-based-learning-guide/", "url": "https://tools.jackssybin.cn/topics/project-based-learning-guide/", "image": ["https://tools.jackssybin.cn/assets/topics/project-based-learning-guide-cover.svg"], "author": {"@type": "Organization", "name": "日拱资料馆"}, "publisher": {"@type": "Organization", "name": "日拱资料馆"}, "license": "https://github.com/practical-tutorials/project-based-learning/blob/f99ea242247b9b6df9bd277f832fa5a8f1da28e1/LICENSE.md", "isBasedOn": "https://github.com/practical-tutorials/project-based-learning/tree/f99ea242247b9b6df9bd277f832fa5a8f1da28e1"}</script></head>
+<body data-resource="project-based-learning-guide"><header class="site-header"><a class="brand" href="/">日拱资料馆</a><nav><a href="/resources/">全部资料</a><a href="/topics/">专题导读</a><a href="/about.html">关于</a><a href="https://jackssybin.cn/topics/open-source-review.html">开源实测</a><a href="https://jackssybin.cn/services/">服务与合作</a><a href="/life/">人生指南</a></nav></header>
+<main class="shell topic-shell"><section class="topic-hero"><p class="eyebrow">CURATED GUIDE · 固定上游版本</p><h1>项目驱动编程：分语言实战清单</h1><p class="lead-text">精选 Python、JavaScript、Java 与 Go 的 6 个项目，补充统一交付、测试和验收标准。</p>
+<img class="topic-cover" src="https://tools.jackssybin.cn/assets/topics/project-based-learning-guide-cover.svg" alt="项目驱动编程：分语言实战清单封面" width="800" height="420" decoding="async">
+<div class="actions"><a class="button" href="/download/project-based-learning-guide/">获取 Markdown / PDF</a><a class="button secondary-light" href="/resources/project-based-learning-guide/">来源与许可</a></div></section>
+<article class="topic-content"><blockquote>这份清单按语言和学习阶段筛选 6 个可动手项目，并统一补充产出、测试和完成标准。链接用于前往原教程，本站不复制其正文；完成一个小项目比同时收藏几十个教程更有价值。</blockquote>
+<h2 id="section-1">先选一个项目，再定义完成标准</h2>
+<p>根据当前语言选择一个 1–2 周能完成最小版本的项目。先写一句用户价值，再列三项核心功能和明确的非目标，避免教程之外无限扩张。</p>
+<p>每个项目都使用同一套交付要求：</p>
+<ol><li>README 写明运行环境、启动命令、截图和已知限制。</li><li>将大步骤拆成小提交，每次提交保持可运行。</li><li>至少测试空输入、非法输入、重复操作和外部服务失败。</li><li>配置示例不包含真实密钥，个人信息和数据库文件不进入公开仓库。</li><li>最后写一篇复盘：遇到的错误、关键取舍和下一步最小改进。</li></ol>
+<p>完整清单见<a href="https://github.com/practical-tutorials/project-based-learning/blob/f99ea242247b9b6df9bd277f832fa5a8f1da28e1/README.md" target="_blank" rel="noopener noreferrer">project-based-learning 固定版本</a>。以下外部链接均来自该清单；教程可能较旧，开始前要核对当前语言与依赖的官方文档。</p>
+<h2 id="section-2">Python：Web 应用与完整业务流程</h2>
+<h3 id="section-3">项目 1：Flask 微博客</h3>
+<p>原始教程：<a href="https://blog.miguelgrinberg.com/post/the-flask-mega-tutorial-part-i-hello-world" target="_blank" rel="noopener noreferrer">The Flask Mega-Tutorial</a>。</p>
+<p>适合已经掌握 Python 函数、类和基本 HTML 的学习者。最小版本只完成应用结构、模板、表单和数据库模型，再逐步加入用户与文章。</p>
+<ul><li><strong>核心产出</strong>：注册、登录、发布和分页查询四条流程。</li><li><strong>补做测试</strong>：重复用户名、未登录访问、空正文和数据库不可用。</li><li><strong>安全提醒</strong>：密码哈希、会话配置和权限检查必须按当前框架文档实现，不照搬过期片段。</li></ul>
+<h3 id="section-4">项目 2：Django 博客</h3>
+<p>原始教程：<a href="https://tutorial.djangogirls.org/en/" target="_blank" rel="noopener noreferrer">Django Girls Tutorial</a>。</p>
+<p>适合第一次接触完整 MVC/MTV 结构的学习者。重点理解 URL、视图、模板和模型如何协作，而不是只复制命令。</p>
+<ul><li><strong>核心产出</strong>：文章列表、详情、创建和编辑，附数据库迁移。</li><li><strong>补做测试</strong>：草稿不公开、作者权限、无效 slug 和重复提交。</li><li><strong>过关标准</strong>：能独立新增一个字段，并完成模型、迁移、表单、模板和测试的同步修改。</li></ul>
+<h2 id="section-5">JavaScript：浏览器交互与原生能力</h2>
+<h3 id="section-6">项目 3：JavaScript30 小练习精选</h3>
+<p>原始教程：<a href="https://javascript30.com" target="_blank" rel="noopener noreferrer">JavaScript30</a>。</p>
+<p>不要机械完成 30 天数量目标。选择时钟、数组练习、图片滑动画廊和本地存储四类，分别对应时间、数据处理、CSS 交互与持久化。</p>
+<ul><li><strong>核心产出</strong>：4 个独立页面和一页通用问题总结。</li><li><strong>补做测试</strong>：快速连续操作、后台标签页、空本地数据和刷新恢复。</li><li><strong>过关标准</strong>：能解释事件流、定时器、DOM 状态和浏览器存储各自边界。</li></ul>
+<h3 id="section-7">项目 4：原生 JavaScript Todo List</h3>
+<p>原始教程：<a href="https://github.com/dwyl/javascript-todo-list-tutorial" target="_blank" rel="noopener noreferrer">dwyl JavaScript Todo List Tutorial</a>。</p>
+<p>适合练习测试驱动和状态更新。先把新增、完成、删除写成可测试的纯函数，再接入 DOM，避免所有逻辑都塞进点击回调。</p>
+<ul><li><strong>核心产出</strong>：任务状态模型、交互页面和自动化测试。</li><li><strong>补做测试</strong>：空标题、重复任务、全部完成、删除中间项和本地数据损坏。</li><li><strong>扩展限制</strong>：第一版不接后端、不加账号，先证明状态逻辑正确。</li></ul>
+<h2 id="section-8">Java：服务端安全与协议基础</h2>
+<h3 id="section-9">项目 5：Spring Boot 用户认证应用</h3>
+<p>原始教程：<a href="https://spring.io/guides/gs/securing-web/" target="_blank" rel="noopener noreferrer">Spring Securing Web</a>。</p>
+<p>适合有 Java 和基础 Web 知识的学习者。重点理解登录页、认证、授权和模板保护，不将前端隐藏按钮当成权限控制。</p>
+<ul><li><strong>核心产出</strong>：公开页、登录页、受保护页和退出流程。</li><li><strong>补做测试</strong>：错误密码、未登录跳转、已登录访问和退出后回退。</li><li><strong>过关标准</strong>：能区分认证与授权，并说明密码、会话和 CSRF 防护由谁负责。</li></ul>
+<h2 id="section-10">Go：HTTP 服务与可测试接口</h2>
+<h3 id="section-11">项目 6：Gin Web 服务</h3>
+<p>原始教程：<a href="https://semaphoreci.com/community/tutorials/building-go-web-applications-and-microservices-using-gin" target="_blank" rel="noopener noreferrer">Building Go Web Applications and Microservices Using Gin</a>。</p>
+<p>适合已掌握 Go 基础语法和包管理的学习者。先实现少量资源与内存存储，再引入数据库；不要第一天就拆多个微服务。</p>
+<ul><li><strong>核心产出</strong>：健康检查、资源列表、创建和详情接口。</li><li><strong>补做测试</strong>：非法 JSON、重复 ID、不存在资源、请求体过大和服务错误。</li><li><strong>工程要求</strong>：使用 <code>go test</code> 覆盖 handler，配置通过环境变量注入，服务支持超时与优雅退出。</li></ul>
+<h2 id="section-12">项目完成后的统一验收</h2>
+<p>发布作品前，请一位未看过教程的人按 README 启动。如果对方必须猜测环境、目录或账号，就说明交付仍不完整。</p>
+<ul><li>核心流程可在干净环境运行，不依赖作者电脑上的隐藏文件。</li><li>依赖版本和启动命令明确，外部服务失败有可读错误。</li><li>测试覆盖关键规则，不只是打开首页没有报错。</li><li>页面或接口对空状态和重复操作行为一致。</li><li>教程来源、第三方素材和许可证有记录，自己的修改可辨认。</li></ul>
+<h2 id="section-13">来源、版本与许可</h2>
+<ul><li>上游项目：<a href="https://github.com/practical-tutorials/project-based-learning/tree/f99ea242247b9b6df9bd277f832fa5a8f1da28e1" target="_blank" rel="noopener noreferrer">practical-tutorials/project-based-learning</a>。</li><li>固定 Commit：<code>f99ea242247b9b6df9bd277f832fa5a8f1da28e1</code>。</li><li>上游版权：Copyright (c) 2021 practical-tutorials。</li><li>上游许可：<a href="https://github.com/practical-tutorials/project-based-learning/blob/f99ea242247b9b6df9bd277f832fa5a8f1da28e1/LICENSE.md" target="_blank" rel="noopener noreferrer">MIT License</a>。</li></ul>
+<p>本文从上游固定版本中精选 6 个链接，并重新编写学习顺序、产出、测试和验收清单。清单的 MIT 许可不覆盖被链接教程、代码和素材；再利用这些内容前，分别查看原始站点与仓库的许可和版本说明。</p></article><section class="topic-download"><h2>离线保存这份精选导览</h2><p>关注公众号「日拱一卒」，发送口令「项目实战」，按提示验证后下载 Markdown 或 PDF。</p><a class="button" href="/download/project-based-learning-guide/">前往下载</a></section></main>
+<footer class="site-footer">真跑通，才推荐 · 来源与许可见各资料页</footer></body></html>

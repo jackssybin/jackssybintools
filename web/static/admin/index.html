@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>管理后台｜日拱资料馆</title>
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+  <main class="layout">
+    <section id="login-panel" class="panel narrow" hidden>
+      <p class="eyebrow">日拱资料馆</p>
+      <h1>管理员登录</h1>
+      <form id="login-form">
+        <label for="username">用户名</label>
+        <input id="username" name="username" autocomplete="username" maxlength="64" required>
+        <label for="password">密码</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button type="submit">登录</button>
+        <p id="login-error" class="error" role="alert"></p>
+      </form>
+    </section>
+
+    <section id="dashboard-panel" hidden>
+      <header class="topbar">
+        <div><p class="eyebrow">RESOURCE OPERATIONS</p><h1>日拱资料馆管理后台</h1></div>
+        <button id="logout-button" class="secondary" type="button">退出登录</button>
+      </header>
+      <p id="global-message" class="message" role="status"></p>
+      <div class="grid compact-grid">
+        <article class="panel"><h2>当前账号</h2><dl><dt>用户名</dt><dd id="current-username"></dd><dt>角色</dt><dd id="current-role"></dd><dt>会话到期</dt><dd id="session-expiry"></dd></dl></article>
+        <article class="panel"><h2>服务状态</h2><p id="health-status">正在检查…</p><p class="muted">公开静态页不依赖此后台服务。</p></article>
+      </div>
+
+      <section class="panel section-panel">
+        <div class="section-title"><h2>增长与交付漏斗</h2><span class="muted">默认最近 30 天</span></div>
+        <form id="analytics-filter" class="form-grid compact-grid">
+          <label>开始日期<input name="from" type="date" required></label>
+          <label>结束日期<input name="to" type="date" required></label>
+          <label>资源 Slug<input name="resource" maxlength="64" placeholder="全部资源"></label>
+          <label>入口<input name="entry" maxlength="32" placeholder="如 website、wechat"></label>
+          <label>渠道<input name="channel" maxlength="64" placeholder="仅筛选带该渠道的事件"></label>
+          <button type="submit">更新报表</button>
+        </form>
+        <p class="muted">各阶段独立统计事件次数与匿名去重数，不代表同一批人的严格转化。网站登录不等于公众号净增粉；网盘打开和直发不等于平台有效拉新。</p>
+        <div id="analytics-funnel" class="metric-grid"></div>
+        <div class="grid analytics-breakdowns">
+          <section><h3>按日期</h3><div class="table-wrap"><table><thead><tr><th>日期</th><th>次数</th><th>匿名去重</th></tr></thead><tbody id="analytics-daily"></tbody></table></div></section>
+          <section><h3>按资源</h3><div class="table-wrap"><table><thead><tr><th>资源</th><th>次数</th><th>匿名去重</th></tr></thead><tbody id="analytics-resources"></tbody></table></div></section>
+          <section><h3>按入口</h3><div class="table-wrap"><table><thead><tr><th>入口</th><th>次数</th><th>匿名去重</th></tr></thead><tbody id="analytics-entries"></tbody></table></div></section>
+          <section><h3>按渠道</h3><div class="table-wrap"><table><thead><tr><th>渠道</th><th>次数</th><th>匿名去重</th></tr></thead><tbody id="analytics-channels"></tbody></table></div></section>
+        </div>
+      </section>
+
+      <section id="share-import-panel" class="panel section-panel quick-import">
+        <div class="section-title"><h2>分享链接快速新建</h2><span class="muted">粘贴 → 识别 → 确认</span></div>
+        <p class="muted">粘贴网盘分享文本或链接，自动填写标题、口令、摘要、来源和网盘配置，无需逐项填写高级字段。</p>
+        <form id="share-import-form">
+          <label for="share-text">分享文本</label>
+          <textarea id="share-text" name="shareText" rows="5" maxlength="16384" placeholder="粘贴包含网盘地址、标题和提取码的完整分享内容" required></textarea>
+          <div class="form-actions"><button type="submit">识别并预览</button></div>
+        </form>
+        <div id="share-import-preview" class="share-import-preview" hidden>
+          <div class="form-grid">
+            <label>资源标题<input id="share-import-title" maxlength="160" required></label>
+            <label>公众号口令<input id="share-import-keyword" maxlength="32" required></label>
+          </div>
+          <p id="share-import-meta" class="import-meta"></p>
+          <p id="share-import-warnings" class="muted"></p>
+          <div class="form-actions">
+            <button id="share-import-save" type="button">确认并保存草稿</button>
+            <button id="share-import-advanced" class="secondary" type="button">高级修改</button>
+            <button id="share-import-publish" type="button" hidden>确认发布这个资源</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel section-panel">
+        <div class="section-title"><h2>资源管理</h2><button id="new-resource-button" type="button">新建资源</button></div>
+        <div class="table-wrap"><table><thead><tr><th>标题</th><th>口令</th><th>状态</th><th>更新时间</th><th>操作</th></tr></thead><tbody id="resource-rows"></tbody></table></div>
+      </section>
+
+      <section class="panel section-panel">
+        <div class="section-title"><h2 id="editor-title">新建资源</h2><span id="selected-resource" class="muted"></span></div>
+        <form id="resource-form" class="resource-form">
+          <div class="form-grid">
+            <label>标识 Slug<input name="slug" maxlength="64" pattern="[a-z0-9][a-z0-9-]{0,63}" required></label>
+            <label>类型<select name="type"><option value="book">书籍</option><option value="document">文档</option><option value="template">模板</option><option value="toolkit">工具包</option></select></label>
+            <label>标题<input name="title" maxlength="160" required></label>
+            <label>公众号口令<input name="keyword" maxlength="32" required></label>
+            <label>下载策略<select name="downloadPolicy"><option value="wechat">公众号验证</option><option value="public">公开</option><option value="paused">暂停</option></select></label>
+            <label>版本<input name="versionLabel" value="v1" required></label>
+            <label>封面地址<input name="coverUrl" value="/assets/life-cover.svg" required></label>
+            <label>上游 Commit<input name="upstreamCommit" maxlength="40"></label>
+          </div>
+          <label>摘要<textarea name="summary" rows="2"></textarea></label>
+          <label>详情<textarea name="detail" rows="4" required></textarea></label>
+          <div class="form-grid">
+            <label>来源名称<input name="sourceName" required></label>
+            <label>来源 URL<input name="sourceUrl" type="url" required></label>
+            <label>许可名称<input name="licenseName" required></label>
+            <label>许可 URL<input name="licenseUrl" type="url" required></label>
+            <label>SEO 标题<input name="seoTitle" maxlength="160"></label>
+            <label>SEO 描述<input name="seoDescription" maxlength="300"></label>
+          </div>
+          <label>变更说明<textarea name="changeNote" rows="2"></textarea></label>
+          <div class="form-grid taxonomy-select"><fieldset><legend>分类（至少一项）</legend><div id="category-options"></div></fieldset><fieldset><legend>标签</legend><div id="tag-options"></div></fieldset></div>
+          <label class="checkbox-label"><input name="featured" type="checkbox">首页精选</label>
+          <div class="form-actions"><button type="submit">保存资源</button><button id="publish-button" type="button">发布 / 重新发布</button><button id="offline-button" class="secondary" type="button">下架</button><button id="archive-button" class="danger" type="button">归档</button></div>
+        </form>
+      </section>
+
+      <section id="delivery-panel" class="panel section-panel" hidden>
+        <h2>交付配置</h2>
+        <div id="current-deliveries" class="delivery-summary"></div>
+        <div class="grid">
+          <form id="file-form"><h3>上传站内文件</h3><label>显示名称<input name="displayName" maxlength="160" placeholder="默认使用文件名"></label><input name="file" type="file" required><button type="submit">上传文件</button><p class="muted">单文件不超过 100 MB；文件保存在非公开目录。</p></form>
+          <form id="cloud-form"><h3>配置网盘</h3><label>平台<input name="platform" maxlength="64" placeholder="百度网盘" required></label><label>分享地址<input name="shareUrl" type="url" required></label><label>提取码<input name="extractionCode" maxlength="64"></label><label>渠道标识<input name="channel" maxlength="128"></label><label>公众号回复方式<select name="replyMode"><option value="redirect">本站一次性链接中转</option><option value="direct">直接回复网盘地址</option></select></label><button type="submit">保存网盘配置</button><p class="muted">地址与提取码加密存储，不进入静态页或列表 API。</p></form>
+        </div>
+      </section>
+
+      <section class="panel section-panel">
+        <h2>分类与标签</h2>
+        <div class="grid">
+          <form id="category-form" class="inline-form"><h3>新增分类</h3><input name="name" placeholder="名称" required><input name="slug" placeholder="英文标识" pattern="[a-z0-9][a-z0-9-]{0,63}" required><button type="submit">新增分类</button></form>
+          <form id="tag-form" class="inline-form"><h3>新增标签</h3><input name="name" placeholder="名称" required><input name="slug" placeholder="英文标识" pattern="[a-z0-9][a-z0-9-]{0,63}" required><button type="submit">新增标签</button></form>
+        </div>
+      </section>
+
+      <section class="panel section-panel"><h2>公众号回复</h2><p id="wechat-callback-status" class="muted"></p><div class="grid">
+        <form id="wechat-settings-form"><h3>全局回复</h3><label>关注欢迎语<textarea name="welcome" rows="5" required></textarea></label><label>默认回复<textarea name="default" rows="4" required></textarea></label><button type="submit">保存回复设置</button></form>
+        <form id="wechat-rule-form"><h3>新增或更新兼容关键词</h3><label>关键词<input name="keyword" maxlength="32" required></label><label>回复内容<textarea name="replyText" rows="5" required></textarea></label><button type="submit">保存关键词</button><p class="muted">资源改口令会自动生成旧口令提示，无需手工添加。</p></form>
+      </div><div class="table-wrap"><table><thead><tr><th>关键词</th><th>类型</th><th>回复</th><th>状态</th><th>操作</th></tr></thead><tbody id="wechat-rule-rows"></tbody></table></div></section>
+
+      <section class="panel section-panel audit-panel"><h2>最近审计记录</h2><div class="table-wrap"><table><thead><tr><th>时间</th><th>动作</th><th>对象</th><th>请求 ID</th></tr></thead><tbody id="audit-rows"></tbody></table></div></section>
+    </section>
+  </main>
+  <script src="/admin/admin.js" defer></script>
+</body>
+</html>

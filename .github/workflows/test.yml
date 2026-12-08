@@ -1,0 +1,26 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  go-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: 1.25.x
+          cache: true
+      - run: go test ./...
+      - run: go vet ./...
+      - run: go build ./cmd/...
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --check web/static/admin/admin.js
+      - run: node --check web/static/assets/site.js
+      - run: node --check web/static/assets/download.js
+      - run: node --check web/static/assets/ticket.js
+      - run: node --check web/static/assets/cloud.js

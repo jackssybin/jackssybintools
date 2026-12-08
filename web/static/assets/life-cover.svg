@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 800" role="img" aria-labelledby="title description">
+  <title id="title">高性价比人生指南</title>
+  <desc id="description">绿色封面，包含成本、收益与证据等级三个关键词</desc>
+  <rect width="640" height="800" rx="36" fill="#173f2c"/>
+  <circle cx="540" cy="110" r="180" fill="#d8f36a" opacity=".14"/>
+  <path d="M70 590 C190 470 290 700 580 480" fill="none" stroke="#d8f36a" stroke-width="12" stroke-linecap="round"/>
+  <text x="64" y="130" fill="#a9d6b8" font-family="sans-serif" font-size="22" letter-spacing="4">HOW TO LIVE BETTER</text>
+  <text x="64" y="250" fill="#f7fbf4" font-family="sans-serif" font-weight="700" font-size="62">高性价比</text>
+  <text x="64" y="330" fill="#f7fbf4" font-family="sans-serif" font-weight="700" font-size="62">人生指南</text>
+  <text x="64" y="405" fill="#dceade" font-family="sans-serif" font-size="26">成本 · 收益 · 证据等级</text>
+  <text x="64" y="720" fill="#f7fbf4" font-family="sans-serif" font-size="24">日拱资料馆</text>
+</svg>

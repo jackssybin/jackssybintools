@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="系统设计入门路线，覆盖容量估算、缓存、负载均衡、数据库复制与分片、消息队列和故障演练，附 Markdown/PDF。"><link rel="canonical" href="https://tools.jackssybin.cn/topics/system-design-roadmap/">
+<meta property="og:type" content="article"><meta property="og:title" content="系统设计入门学习路线：单体、缓存、分片与扩展｜日拱资料馆"><meta property="og:description" content="系统设计入门路线，覆盖容量估算、缓存、负载均衡、数据库复制与分片、消息队列和故障演练，附 Markdown/PDF。"><meta property="og:url" content="https://tools.jackssybin.cn/topics/system-design-roadmap/"><meta property="og:image" content="https://tools.jackssybin.cn/assets/topics/system-design-roadmap-cover.svg">
+<title>系统设计入门学习路线：单体、缓存、分片与扩展｜日拱资料馆</title><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/assets/topic.css"><link rel="stylesheet" href="/assets/topic-table.css"><script src="/assets/site.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "系统设计入门：从单体到可扩展架构", "description": "系统设计入门路线，覆盖容量估算、缓存、负载均衡、数据库复制与分片、消息队列和故障演练，附 Markdown/PDF。", "datePublished": "2026-11-06T00:00:00+08:00", "dateModified": "2026-11-06T00:00:00+08:00", "inLanguage": "zh-CN", "mainEntityOfPage": "https://tools.jackssybin.cn/topics/system-design-roadmap/", "url": "https://tools.jackssybin.cn/topics/system-design-roadmap/", "image": ["https://tools.jackssybin.cn/assets/topics/system-design-roadmap-cover.svg"], "author": {"@type": "Organization", "name": "日拱资料馆"}, "publisher": {"@type": "Organization", "name": "日拱资料馆"}, "license": "https://github.com/donnemartin/system-design-primer/blob/ae9bbd7b02d90b9866215de185217d33f39ab733/LICENSE.txt", "isBasedOn": "https://github.com/donnemartin/system-design-primer/tree/ae9bbd7b02d90b9866215de185217d33f39ab733"}</script></head>
+<body data-resource="system-design-roadmap"><header class="site-header"><a class="brand" href="/">日拱资料馆</a><nav><a href="/resources/">全部资料</a><a href="/topics/">专题导读</a><a href="/about.html">关于</a><a href="https://jackssybin.cn/topics/open-source-review.html">开源实测</a><a href="https://jackssybin.cn/services/">服务与合作</a><a href="/life/">人生指南</a></nav></header>
+<main class="shell topic-shell"><section class="topic-hero"><p class="eyebrow">CURATED GUIDE · 固定上游版本</p><h1>系统设计入门：从单体到可扩展架构</h1><p class="lead-text">从容量估算和可观测单体出发，逐步学习缓存、扩展、复制、分片、异步与故障降级。</p>
+<img class="topic-cover" src="https://tools.jackssybin.cn/assets/topics/system-design-roadmap-cover.svg" alt="系统设计入门：从单体到可扩展架构封面" width="800" height="420" decoding="async">
+<div class="actions"><a class="button" href="/download/system-design-roadmap/">获取 Markdown / PDF</a><a class="button secondary-light" href="/resources/system-design-roadmap/">来源与许可</a></div></section>
+<article class="topic-content"><blockquote>这是一份从真实瓶颈出发的系统设计学习路线。重点不是背诵组件名，而是先明确流量、数据量、延迟和可用性目标，再用度量、权衡与故障演练解释每一次架构演进。</blockquote>
+<h2 id="section-1">你最终会获得什么</h2>
+<ul><li>能把模糊需求改写成可计算的容量目标，区分平均值、峰值与增长余量。</li><li>能解释缓存、负载均衡、数据库复制、分片、消息队列和异步任务分别解决什么问题。</li><li>能识别一致性、可用性、延迟、成本与运维复杂度之间的取舍。</li><li>能画出一条请求链路，并说明每个环节的超时、重试、限流和降级策略。</li><li>能完成一次结构化的系统设计陈述，而不是堆叠微服务流行词。</li></ul>
+<h2 id="section-2">1. 先建立估算模型</h2>
+<p>开始阅读前，准备一台可运行本地服务的电脑，并复习 HTTP、SQL、索引、进程与线程、基础数据结构和网络延迟。无需先搭建 Kubernetes；单机实验同样能观察连接池、慢查询和队列积压。</p>
+<p>每个设计先回答四个问题：</p>
+<ol><li><strong>谁在使用</strong>：用户、内部服务还是定时任务？读多还是写多？</li><li><strong>规模多大</strong>：每秒请求数、单请求大小、日增数据量和保留周期是多少？</li><li><strong>多快才够</strong>：交互接口看尾延迟，批处理看完成时间，不能只写平均耗时。</li><li><strong>出错怎么办</strong>：允许丢失、重复、短暂不一致或部分不可用吗？</li></ol>
+<p><strong>练习</strong>：估算一个拥有 10 万日活用户的短链接服务。自行假设每人每天读取 20 次、创建 1 次，计算日均与峰值请求量；再估算三年记录数。明确写出假设，结果才有讨论价值。</p>
+<h2 id="section-3">2. 从单体开始，让瓶颈可见</h2>
+<p>第一版优先采用清晰模块边界的单体应用、一个主数据库和对象存储。把登录、内容、搜索和任务拆成代码模块，但暂不拆成网络服务。这样更容易定位事务边界，也避免分布式调用掩盖业务问题。</p>
+<ul><li>给请求增加唯一标识，记录耗时、状态码和关键业务结果。</li><li>为慢查询保存执行计划，为外部调用设置连接与读取超时。</li><li>先优化明显浪费：减少 N+1 查询、限制分页大小、压缩传输、移除重复计算。</li><li>用固定数据集做压力测试，分别观察 CPU、内存、磁盘、连接池和锁等待。</li></ul>
+<p><strong>过关标准</strong>：给出一张单体请求图、一份容量估算和一次压测记录。没有数据时写“待测量”，不要把猜测包装成结论。</p>
+<p>精选入口：<a href="https://github.com/donnemartin/system-design-primer/blob/ae9bbd7b02d90b9866215de185217d33f39ab733/README-zh-Hans.md)与[性能与可扩展性主题](https://github.com/donnemartin/system-design-primer/blob/ae9bbd7b02d90b9866215de185217d33f39ab733/README.md#performance-vs-scalability" target="_blank" rel="noopener noreferrer">System Design Primer 中文说明</a>。</p>
+<h2 id="section-4">3. 读流量增长：缓存与横向扩展</h2>
+<p>当读请求成为瓶颈，先区分数据能否缓存、允许过期多久以及失效由谁触发。缓存不是越多越好；错误缓存会让权限、价格和库存出现严重问题。</p>
+<ul><li><strong>浏览器与 CDN</strong>：适合公开、可版本化的静态内容，使用内容哈希避免旧文件长期残留。</li><li><strong>应用缓存</strong>：适合重复读取且可短暂过期的数据，明确键、TTL、击穿与穿透策略。</li><li><strong>负载均衡</strong>：让无状态实例可以水平扩展；会话文件和本地临时目录需要外置。</li><li><strong>健康检查</strong>：区分进程存活与实例是否能接流量，发布时先摘流再停止。</li></ul>
+<p>设计缓存时写出读路径、写路径和失效路径三条流程。主动删除缓存后数据库写入失败、缓存旧值回填、热点键同时过期，都应成为测试用例。</p>
+<p><strong>练习</strong>：为“商品详情页”设计缓存。商品价格要求 1 分钟内一致，库存要求尽量实时，权限信息不可共享。说明哪些字段可以合并缓存，哪些必须分开。</p>
+<h2 id="section-5">4. 写流量增长：复制、分片与异步化</h2>
+<p>数据库复制可把部分读流量分到只读副本，也为主库故障提供恢复基础，但复制延迟会让用户刚写入后读不到自己的数据。分片则引入跨片事务、热点键和扩容问题，不能当作默认第一步。</p>
+<ul><li>先确认读己之写需求，必要时让刚写入的会话短时间读主库。</li><li>选择分片键时同时看数据分布、查询模式和未来扩容，不只看当前均匀程度。</li><li>把发邮件、生成报表等非即时工作放入队列，接口返回任务编号供查询。</li><li>消费者必须考虑重复投递；用业务唯一键、去重记录或幂等更新保护结果。</li><li>队列需要积压监控、失败重试上限和死信处理，不能只监控“服务在线”。</li></ul>
+<p><strong>过关标准</strong>：解释一次请求从接口到队列、消费者、数据库和通知的完整链路，并演示消费者重启后不会重复发送通知。</p>
+<h2 id="section-6">5. 用故障场景检验设计</h2>
+<p>架构图完成后，逐个删除组件并描述系统表现。这个练习比继续添加组件更能暴露单点和隐含假设。</p>
+<ol><li>主数据库不可用：读请求能否继续？写入如何提示？恢复后怎样追平？</li><li>缓存整体失效：是否产生请求风暴？能否限流、预热或临时降级？</li><li>队列积压一小时：用户看到什么？扩容受什么资源限制？</li><li>第三方接口超时：是否耗尽线程和连接池？重试是否放大故障？</li><li>新实例发布错误：能否停止扩容、回滚并保留诊断信息？</li></ol>
+<p>重试必须使用上限、退避与随机抖动，并确认操作幂等。限流、熔断和降级是保护系统的不同手段，不能互相替代。</p>
+<h2 id="section-7">6. 系统设计表达模板</h2>
+<p>面试或方案评审可按以下顺序陈述，每一步都留下简短产物：</p>
+<ol><li>用 2 分钟确认用户、核心动作、规模和硬性限制。</li><li>写出读写比例、峰值 QPS、存储量和延迟目标的估算。</li><li>先画满足核心流程的最小架构，再指出最先出现的瓶颈。</li><li>每次只引入一个组件，解释收益、代价和新故障模式。</li><li>补数据一致性、权限、安全、监控、备份和发布回滚。</li><li>最后回顾需求，说明哪些部分仍需真实测量或业务确认。</li></ol>
+<p><strong>综合项目</strong>：设计一个支持创建、跳转、过期和访问统计的短链接服务。交付两张图（核心链路与故障降级）、一份容量估算、数据库表设计、缓存失效策略和五个故障演练结论。</p>
+<h2 id="section-8">7. 来源、版本与许可</h2>
+<ul><li>上游项目：<a href="https://github.com/donnemartin/system-design-primer/tree/ae9bbd7b02d90b9866215de185217d33f39ab733" target="_blank" rel="noopener noreferrer">donnemartin/system-design-primer</a>。</li><li>固定 Commit：<code>ae9bbd7b02d90b9866215de185217d33f39ab733</code>。</li><li>上游作者与版权：Donne Martin，Copyright 2017 Donne Martin。</li><li>上游许可：<a href="https://github.com/donnemartin/system-design-primer/blob/ae9bbd7b02d90b9866215de185217d33f39ab733/LICENSE.txt" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>。</li></ul>
+<p>本文依据上游固定版本的主题结构重新编写学习顺序、估算练习与故障清单，并补充本站原创示例。本文以 CC BY 4.0 共享；引用上游时保留上述署名、版本和许可链接。上游链接的外部资料分别遵循其自身条款。</p></article><section class="topic-download"><h2>离线保存这份精选导览</h2><p>关注公众号「日拱一卒」，发送口令「系统设计」，按提示验证后下载 Markdown 或 PDF。</p><a class="button" href="/download/system-design-roadmap/">前往下载</a></section></main>
+<footer class="site-footer">真跑通，才推荐 · 来源与许可见各资料页</footer></body></html>

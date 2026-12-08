@@ -1,0 +1,39 @@
+# 日拱资料馆
+
+> 日拱资料馆是日拱一卒（jackssybin）旗下资料站。本文件只列公开规范入口；本机实测、源码拆解与资料整理在各专题中分别标明。
+
+## 站点说明
+
+- [关于日拱资料馆](https://tools.jackssybin.cn/about.html): 了解双站关系、实测原则、来源许可和交付方式。
+- [全部专题](https://tools.jackssybin.cn/topics/): 浏览全部公开专题与离线资料。
+- [日拱一卒主站](https://jackssybin.cn/about.html): 阅读完整实测文章、源码拆解、技术教程与作者公开档案。
+
+## 专题与离线资料
+
+- [技术网站 SEO 与 GEO 实施清单 v1.0](https://tools.jackssybin.cn/topics/technical-seo-geo-checklist/): 面向技术博客、文档站与资料站的 SEO/GEO 清单，覆盖规范 URL、真实 lastmod、内容抽取、结构化数据和度量闭环。
+- [开源 AI 视频工具实测选型表 v1.1](https://tools.jackssybin.cn/topics/ai-video-tool-selection/): 对比 Papermorph、charles-video-maker 与 anything2explainer 的适用任务、环境门槛、真实产出、成本和商用边界，明确区分本机实测与源码拆解。
+- [JavaScript 算法与数据结构学习路线](https://tools.jackssybin.cn/topics/javascript-algorithms-roadmap/): 用 8 周串联复杂度、核心数据结构、经典算法和项目练习，配固定版本源码入口、边界测试与自测清单。
+- [日拱资料馆下载指南：公众号关键字与配对码使用说明](https://tools.jackssybin.cn/topics/tools-download-guide/): 一份真实可用的本站原创指南，帮助读者通过公众号关键字或 6 位配对码获取 Markdown、PDF 和网盘资料。
+- [新手高性价比家常菜谱：8 道量化菜谱](https://tools.jackssybin.cn/topics/howtocook-quick-start/): 从米饭、蒸蛋到鱼、虾和家常菜，按用量、步骤和关键火候整理的 8 道新手菜谱。
+- [命令行的艺术：新手安全实践精选](https://tools.jackssybin.cn/topics/command-line-essentials/): 把高收藏命令行长文整理成可执行的入门路线，覆盖 Bash、管道、文本处理、SSH 与故障排查。
+- [JavaGuide 精选学习路线：基础到面试实战](https://tools.jackssybin.cn/topics/javaguide-roadmap/): 把 JavaGuide 的庞大内容拆成 6 条学习主线，附固定版本章节入口、练习产出和面试自测。
+- [AI For Beginners：12 周课程中文学习导览](https://tools.jackssybin.cn/topics/ai-for-beginners-guide/): 将微软 12 周、24 课 AI 课程拆成可执行路线，涵盖神经网络、视觉、NLP、多模态与 AI 伦理。
+- [ML For Beginners：机器学习的 8 周实践路线](https://tools.jackssybin.cn/topics/ml-for-beginners-guide/): 用 8 周串联微软机器学习入门课，覆盖回归、分类、聚类、NLP、时间序列和模型调试。
+- [免费编程书籍中文精选导航：从入门到进阶](https://tools.jackssybin.cn/topics/free-programming-books-cn/): 从高收藏免费书单中筛选 Git、Linux、Java、Python、JavaScript、Go、Rust 等中文学习入口。
+- [系统设计入门：从单体到可扩展架构](https://tools.jackssybin.cn/topics/system-design-roadmap/): 从容量估算和可观测单体出发，逐步学习缓存、扩展、复制、分片、异步与故障降级。
+- [编程面试计算机基础：8 周学习计划](https://tools.jackssybin.cn/topics/coding-interview-roadmap/): 用 8 周串联复杂度、数据结构、树、排序、图、动态规划与模拟面试，每周都有可验收产出。
+- [技术求职执行手册：简历到 Offer](https://tools.jackssybin.cn/topics/tech-interview-handbook/): 用 6 周推进岗位定位、简历证据、算法与项目、行为面试、双向评估和 Offer 谈判。
+- [动手学深度学习：先修知识与学习导航](https://tools.jackssybin.cn/topics/d2l-learning-roadmap/): 从数学与张量先修开始，沿基础网络、卷积、序列、注意力和可复现实验逐步实践。
+- [Web 开发零基础：12 周学习导航](https://tools.jackssybin.cn/topics/web-dev-beginners-roadmap/): 用 12 周串联 HTML、CSS、JavaScript、浏览器、交互项目和发布验收，适合零基础实践。
+- [数据科学入门：10 周学习路线](https://tools.jackssybin.cn/topics/data-science-roadmap/): 用 10 周完成问题定义、SQL、清洗、探索、可视化、采集、生命周期和综合项目。
+- [从零实现：数据库、Git 与解释器项目导航](https://tools.jackssybin.cn/topics/build-your-own-x-guide/): 精选数据库、迷你 Git 与树遍历解释器三个项目，拆成可运行里程碑、测试和完成标准。
+- [项目驱动编程：分语言实战清单](https://tools.jackssybin.cn/topics/project-based-learning-guide/): 精选 Python、JavaScript、Java 与 Go 的 6 个项目，补充统一交付、测试和验收标准。
+- [计算机科学入门与核心编程学习路线](https://tools.jackssybin.cn/topics/cs-programming-roadmap/): 将 OSSU 入门与核心编程课程整理成自测、课程顺序、持续项目和设计验收路线。
+- [计算机数学选课指南：核心数学与进阶数学](https://tools.jackssybin.cn/topics/cs-math-course-guide/): 按算法、系统、机器学习、图形学与理论方向选择数学课，附先修链、练习法和验收清单。
+- [计算机系统基础：组成、操作系统与网络](https://tools.jackssybin.cn/topics/cs-systems-foundations/): 串联 Nand2Tetris、OSTEP 与计算机网络，用分层实验解释程序、操作系统和网络如何协作。
+- [OSSU 最终项目：方向选择与作品集验收清单](https://tools.jackssybin.cn/topics/ossu-final-project-guide/): 把 OSSU Final project 转成方向筛选、六个项目里程碑和公开作品集验收清单。
+- [计算机科学自学路线：阶段与先修图](https://tools.jackssybin.cn/topics/computer-science-roadmap/): 将 OSSU 课程体系整理成工具、编程、系统、算法、进阶与最终项目的阶段地图和时间预算。
+
+## 独立生活资料
+
+- [高性价比人生指南](https://tools.jackssybin.cn/life/): 按章节阅读生活决策的成本、收益和证据等级，并获取固定版本离线文件。

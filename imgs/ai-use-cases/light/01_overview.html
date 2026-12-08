@@ -1,0 +1,62 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;}
+body{background:#eef1f6;}
+.card{width:1080px;height:1440px;background:linear-gradient(165deg,#fff 0%,#f2f7ff 100%);
+ color:#1a1a1a;padding:80px 78px;display:flex;flex-direction:column;border:1px solid #e6ebf2;position:relative;overflow:hidden;}
+.cover{justify-content:flex-start;}
+.cover::after{content:"";position:absolute;right:-160px;top:-160px;width:520px;height:520px;border-radius:50%;
+ background:radial-gradient(circle,rgba(5,109,232,.12),transparent 70%);}
+.tag{display:inline-block;align-self:flex-start;font-size:28px;color:var(--accent);border:1.5px solid var(--tagbd);
+ background:var(--tagbg);border-radius:999px;padding:10px 26px;letter-spacing:1px;z-index:1;}
+.kicker{margin-top:56px;font-size:33px;color:#5c6b80;z-index:1;}
+h1{margin-top:24px;font-size:92px;line-height:1.22;font-weight:800;z-index:1;}
+h1 em,h2 em{font-style:normal;color:var(--accent2);}
+.rule{width:120px;height:8px;background:var(--accent);border-radius:4px;margin:42px 0;}
+.sub{font-size:36px;line-height:1.7;color:#44526b;z-index:1;}
+.sub b{color:var(--accent);}
+.stats{margin-top:auto;background:#fff;border:1.5px solid #d5e4fb;border-radius:28px;padding:40px 44px;
+ box-shadow:0 12px 40px rgba(5,109,232,.10);z-index:1;display:flex;justify-content:space-around;}
+.stats .b{text-align:center;}.stats .n{font-size:70px;font-weight:800;color:var(--accent);line-height:1;}
+.stats .t{margin-top:12px;font-size:27px;color:#5c6b80;}
+.foot{margin-top:30px;font-size:27px;color:#8a97a8;}
+.step{font-size:30px;letter-spacing:2px;font-weight:700;color:var(--accent);}
+h2{margin-top:16px;font-size:60px;font-weight:800;line-height:1.22;}
+.lead{margin-top:18px;font-size:30px;color:#5c6b80;line-height:1.55;}
+.list{margin-top:38px;display:flex;flex-direction:column;gap:16px;}
+.it{display:flex;gap:22px;align-items:flex-start;background:#fff;border:1px solid var(--itbd);border-radius:18px;
+ padding:24px 28px;box-shadow:0 5px 16px var(--shadow);}
+.it .k{flex-shrink:0;min-width:52px;height:52px;padding:0 12px;border-radius:14px;background:var(--tagbg);
+ color:var(--accent);font-size:28px;font-weight:800;display:flex;align-items:center;justify-content:center;}
+.it .t{font-size:31px;font-weight:800;}
+.it .d{margin-top:6px;font-size:25px;color:#6a7688;line-height:1.5;}
+.note{margin-top:auto;border-radius:18px;padding:26px 30px;font-size:27px;line-height:1.6;background:var(--notebg);
+ border:1px solid var(--notebd);color:var(--notefg);}
+.note b{color:var(--accent);}
+.cols{margin-top:40px;display:flex;gap:24px;flex:0 0 auto;}
+.col{flex:1;border-radius:22px;padding:30px 28px;background:#fff;display:flex;flex-direction:column;}
+.col.bad{border:2px solid #f3c9c6;}.col.good{border:2px solid #9cc3f7;}
+.col .cap{font-size:29px;font-weight:800;margin-bottom:18px;}
+.col.bad .cap{color:#dc4b4b;}.col.good .cap{color:#056de8;}
+.node{border-radius:13px;padding:16px 18px;font-size:25px;line-height:1.35;margin-bottom:12px;}
+.col.bad .node{background:#fdeceb;color:#a23b3b;}.col.good .node{background:#eef6ff;color:#1c4f8f;}
+.arrow{text-align:center;color:#9aa7b8;margin:-2px 0 10px;font-size:24px;}
+/* landscape overview */
+.ov{width:1440px;height:1080px;padding:66px 80px;justify-content:flex-start;}
+.ov .tag{font-size:26px;padding:9px 24px;}
+.ov h1{margin-top:26px;font-size:62px;line-height:1.25;}
+.ov .lead{margin-top:16px;font-size:28px;line-height:1.5;}
+.pillars{margin-top:38px;display:flex;gap:26px;}
+.pillar{flex:1;background:#fff;border:1.5px solid #d5e4fb;border-radius:24px;padding:34px 32px;
+ box-shadow:0 10px 32px rgba(5,109,232,.09);display:flex;flex-direction:column;}
+.pillar .k{font-size:56px;font-weight:800;color:var(--accent);line-height:1;}
+.pillar .t{margin-top:16px;font-size:32px;font-weight:800;}
+.pillar .d{margin-top:10px;font-size:24px;color:#6a7688;line-height:1.5;}
+.ov .note{margin-top:34px;padding:22px 30px;font-size:26px;}
+</style></head>
+<body><div class="card ov" style="--accent:#056de8;--a2:#f59e0b;--tagbd:#bcd9fb;--tagbg:#eef6ff;--itbd:#e3e9f2;--shadow:rgba(30,60,120,.05);--notebg:#fff8ec;--notebd:#f3d9a0;--notefg:#9a6a08;">
+<span class="tag">知乎问题 · 175 条可见回答</span>
+<h1>AI 最有价值的用法：<em>把想法做出来</em></h1>
+<div class="lead">高赞前 5 条拿走 57.9% 的赞，共同点都是具体任务，而不是功能清单。</div>
+<div class="pillars"><div class="pillar"><div class="k">225 赞</div><div class="t">能对话的开发板</div><div class="d">约 40 分钟完成烧录和调试，人负责插线与配网。</div></div><div class="pillar"><div class="k">167 赞</div><div class="t">修好的微波炉</div><div class="d">AI 讲原理，人设计测试、判断证据并定位故障。</div></div><div class="pillar"><div class="k">57.9%</div><div class="t">前 5 条票数占比</div><div class="d">具体项目比泛泛的功能罗列更容易获得认可。</div></div></div>
+<div class="note">AI 的价值不在多聊几句，而在交付一个结果。</div>
+</div></body></html>

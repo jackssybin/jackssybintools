@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ML For Beginners 中文导览，覆盖回归、分类、聚类、自然语言处理、时间序列与模型调试，附 Markdown/PDF。"><link rel="canonical" href="https://tools.jackssybin.cn/topics/ml-for-beginners-guide/">
+<meta property="og:type" content="article"><meta property="og:title" content="微软机器学习入门课中文路线：8 周实践清单｜日拱资料馆"><meta property="og:description" content="ML For Beginners 中文导览，覆盖回归、分类、聚类、自然语言处理、时间序列与模型调试，附 Markdown/PDF。"><meta property="og:url" content="https://tools.jackssybin.cn/topics/ml-for-beginners-guide/"><meta property="og:image" content="https://tools.jackssybin.cn/assets/topics/ml-for-beginners-guide-cover.svg">
+<title>微软机器学习入门课中文路线：8 周实践清单｜日拱资料馆</title><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/assets/topic.css"><link rel="stylesheet" href="/assets/topic-table.css"><script src="/assets/site.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ML For Beginners：机器学习的 8 周实践路线", "description": "ML For Beginners 中文导览，覆盖回归、分类、聚类、自然语言处理、时间序列与模型调试，附 Markdown/PDF。", "datePublished": "2026-10-31T00:00:00+08:00", "dateModified": "2026-10-31T00:00:00+08:00", "inLanguage": "zh-CN", "mainEntityOfPage": "https://tools.jackssybin.cn/topics/ml-for-beginners-guide/", "url": "https://tools.jackssybin.cn/topics/ml-for-beginners-guide/", "image": ["https://tools.jackssybin.cn/assets/topics/ml-for-beginners-guide-cover.svg"], "author": {"@type": "Organization", "name": "日拱资料馆"}, "publisher": {"@type": "Organization", "name": "日拱资料馆"}, "license": "https://github.com/microsoft/ML-For-Beginners/blob/de2d4e12236445198213a0711855e348e7253cd4/LICENSE", "isBasedOn": "https://github.com/microsoft/ML-For-Beginners/tree/de2d4e12236445198213a0711855e348e7253cd4"}</script></head>
+<body data-resource="ml-for-beginners-guide"><header class="site-header"><a class="brand" href="/">日拱资料馆</a><nav><a href="/resources/">全部资料</a><a href="/topics/">专题导读</a><a href="/about.html">关于</a><a href="https://jackssybin.cn/topics/open-source-review.html">开源实测</a><a href="https://jackssybin.cn/services/">服务与合作</a><a href="/life/">人生指南</a></nav></header>
+<main class="shell topic-shell"><section class="topic-hero"><p class="eyebrow">CURATED GUIDE · 固定上游版本</p><h1>ML For Beginners：机器学习的 8 周实践路线</h1><p class="lead-text">用 8 周串联微软机器学习入门课，覆盖回归、分类、聚类、NLP、时间序列和模型调试。</p>
+<img class="topic-cover" src="https://tools.jackssybin.cn/assets/topics/ml-for-beginners-guide-cover.svg" alt="ML For Beginners：机器学习的 8 周实践路线封面" width="800" height="420" decoding="async">
+<div class="actions"><a class="button" href="/download/ml-for-beginners-guide/">获取 Markdown / PDF</a><a class="button secondary-light" href="/resources/ml-for-beginners-guide/">来源与许可</a></div></section>
+<article class="topic-content"><p>微软 <a href="https://github.com/microsoft/ML-For-Beginners/tree/de2d4e12236445198213a0711855e348e7253cd4" target="_blank" rel="noopener noreferrer">ML-For-Beginners</a> 以经典机器学习为主，课程包含数据处理、回归、分类、聚类、NLP、时间序列、强化学习和实际应用。本站把原课重组为 8 周实践路线，不提供整仓 ZIP。</p>
+<p>固定版本：<code>de2d4e12236445198213a0711855e348e7253cd4</code>。导览中的周次是本站编排，不是上游新增的官方课表。</p>
+<h2 id="section-1">开始前：统一实验习惯</h2>
+<ul><li>使用独立 Python 虚拟环境，记录 Python 和依赖版本。</li><li>每个项目保留原始数据说明、清洗代码、训练脚本和评估结果。</li><li>固定随机种子只是提高可复现性，不代表结果一定完全相同。</li><li>先建立简单基线，再比较模型；不要从复杂模型开始寻找理由。</li><li>只用有权使用的数据，涉及个人信息时先最小化、去标识化并评估风险。</li></ul>
+<h2 id="section-2">第 1 周：问题定义、技术与公平性</h2>
+<p>原课：</p>
+<ul><li><a href="https://github.com/microsoft/ML-For-Beginners/blob/de2d4e12236445198213a0711855e348e7253cd4/1-Introduction/README.md" target="_blank" rel="noopener noreferrer">机器学习简介目录</a></li><li><a href="https://github.com/microsoft/ML-For-Beginners/blob/de2d4e12236445198213a0711855e348e7253cd4/1-Introduction/4-techniques-of-ML/README.md" target="_blank" rel="noopener noreferrer">机器学习技术</a></li><li><a href="https://github.com/microsoft/ML-For-Beginners/blob/de2d4e12236445198213a0711855e348e7253cd4/1-Introduction/3-fairness/README.md" target="_blank" rel="noopener noreferrer">公平性</a></li></ul>
+<p>本周产出：为一个公开数据集写问题卡，明确目标变量、特征、使用者、错误成本和不应使用的场景。区分分类、回归、聚类与推荐，不用“AI”掩盖具体任务。</p>
+<h2 id="section-3">第 2 周：工具、数据准备与可视化</h2>
+<p>原课：</p>
+<ul><li><a href="https://github.com/microsoft/ML-For-Beginners/blob/de2d4e12236445198213a0711855e348e7253cd4/2-Regression/1-Tools/README.md" target="_blank" rel="noopener noreferrer">工具</a></li><li><a href="https://github.com/microsoft/ML-For-Beginners/blob/de2d4e12236445198213a0711855e348e7253cd4/2-Regression/2-Data/README.md" target="_blank" rel="noopener noreferrer">数据准备</a></li></ul>
+<p>本周产出：用 Scikit-learn、Pandas 和可视化工具检查缺失、异常、重复、分布和类别编码。先划分训练与测试，再拟合预处理器，避免测试信息泄漏。</p>
+<p>验收：能用一张图和一个统计结果说明为什么做某项清洗，并保留未清洗基线作比较。</p>
+<h2 id="section-4">第 3 周：线性与逻辑回归</h2>
+<p>原课：</p>
+<ul><li><a href="https://github.com/microsoft/ML-For-Beginners/blob/de2d4e12236445198213a0711855e348e7253cd4/2-Regression/README.md" target="_blank" rel="noopener noreferrer">回归目录</a></li><li><a href="https://github.com/microsoft/ML-For-Beginners/blob/de2d4e12236445198213a0711855e348e7253cd4/2-Regression/3-Linear/README.md" target="_blank" rel="noopener noreferrer">线性和多项式回归</a></li><li><a href="https://github.com/microsoft/ML-For-Beginners/blob/de2d4e12236445198213a0711855e348e7253cd4/2-Regression/4-Logistic/README.md" target="_blank" rel="noopener noreferrer">逻辑回归</a></li></ul>
+<p>本周产出：完成一个数值预测和一个二分类实验。回归至少报告 MAE 或 RMSE，分类不能只看准确率，还要结合混淆矩阵、精确率、召回率和任务成本。</p>
+<p>自测：能解释线性回归与逻辑回归的输出差异，为什么不能把分类概率直接当成现实保证。</p>
+<h2 id="section-5">第 4 周：把模型做成可调用的小应用</h2>
+<p>原课：<a href="https://github.com/microsoft/ML-For-Beginners/blob/de2d4e12236445198213a0711855e348e7253cd4/3-Web-App/1-Web-App/README.md" target="_blank" rel="noopener noreferrer">Web App</a>。</p>
+<p>本周产出：保存训练好的模型和预处理流程，提供一个小型 Web 预测界面。检查输入范围、反序列化来源、异常提示和模型版本，不加载来源不明的模型文件。</p>
+<p>验收：换一台干净环境按 README 能运行；非法输入不会导致服务崩溃；展示结果时注明局限。</p>
+<h2 id="section-6">第 5 周：分类器与推荐小项目</h2>
+<p>原课：</p>
+<ul><li><a href="https://github.com/microsoft/ML-For-Beginners/blob/de2d4e12236445198213a0711855e348e7253cd4/4-Classification/README.md" target="_blank" rel="noopener noreferrer">分类目录</a></li><li><a href="https://github.com/microsoft/ML-For-Beginners/blob/de2d4e12236445198213a0711855e348e7253cd4/4-Classification/2-Classifiers-1/README.md" target="_blank" rel="noopener noreferrer">分类器（一）</a></li><li><a href="https://github.com/microsoft/ML-For-Beginners/blob/de2d4e12236445198213a0711855e348e7253cd4/4-Classification/3-Classifiers-2/README.md" target="_blank" rel="noopener noreferrer">分类器（二）</a></li><li><a href="https://github.com/microsoft/ML-For-Beginners/blob/de2d4e12236445198213a0711855e348e7253cd4/4-Classification/4-Applied/README.md" target="_blank" rel="noopener noreferrer">应用与推荐</a></li></ul>
+<p>本周产出：使用相同数据划分比较至少两个分类器，并增加一个简单规则或多数类基线。用交叉验证观察稳定性，但不要在测试集上选择模型。</p>
+<h2 id="section-7">第 6 周：聚类不是自动产生真相</h2>
+<p>原课：</p>
+<ul><li><a href="https://github.com/microsoft/ML-For-Beginners/blob/de2d4e12236445198213a0711855e348e7253cd4/5-Clustering/README.md" target="_blank" rel="noopener noreferrer">聚类目录</a></li><li><a href="https://github.com/microsoft/ML-For-Beginners/blob/de2d4e12236445198213a0711855e348e7253cd4/5-Clustering/1-Visualize/README.md" target="_blank" rel="noopener noreferrer">聚类可视化</a></li><li><a href="https://github.com/microsoft/ML-For-Beginners/blob/de2d4e12236445198213a0711855e348e7253cd4/5-Clustering/2-K-Means/README.md" target="_blank" rel="noopener noreferrer">K-Means</a></li></ul>
+<p>本周产出：比较不同缩放和簇数下的结果，检查聚类是否稳定、是否可解释。不要把算法给出的簇直接贴上带价值判断的人群标签。</p>
+<h2 id="section-8">第 7 周：NLP 与时间序列</h2>
+<p>原课：</p>
+<ul><li><a href="https://github.com/microsoft/ML-For-Beginners/blob/de2d4e12236445198213a0711855e348e7253cd4/6-NLP/README.md" target="_blank" rel="noopener noreferrer">NLP 目录</a></li><li><a href="https://github.com/microsoft/ML-For-Beginners/blob/de2d4e12236445198213a0711855e348e7253cd4/6-NLP/2-Tasks/README.md" target="_blank" rel="noopener noreferrer">NLP 常见任务</a></li><li><a href="https://github.com/microsoft/ML-For-Beginners/blob/de2d4e12236445198213a0711855e348e7253cd4/7-TimeSeries/README.md" target="_blank" rel="noopener noreferrer">时间序列目录</a></li><li><a href="https://github.com/microsoft/ML-For-Beginners/blob/de2d4e12236445198213a0711855e348e7253cd4/7-TimeSeries/2-ARIMA/README.md" target="_blank" rel="noopener noreferrer">ARIMA</a></li></ul>
+<p>本周产出：任选一种。文本任务记录分词和标签规则；时间序列按时间先后划分数据，与朴素预测比较，避免随机打乱导致未来信息泄漏。</p>
+<h2 id="section-9">第 8 周：真实场景与模型调试</h2>
+<p>原课：</p>
+<ul><li><a href="https://github.com/microsoft/ML-For-Beginners/blob/de2d4e12236445198213a0711855e348e7253cd4/9-Real-World/1-Applications/README.md" target="_blank" rel="noopener noreferrer">真实世界应用</a></li><li><a href="https://github.com/microsoft/ML-For-Beginners/blob/de2d4e12236445198213a0711855e348e7253cd4/9-Real-World/2-Debugging-ML-Models/README.md" target="_blank" rel="noopener noreferrer">使用 Responsible AI 仪表板调试模型</a></li></ul>
+<p>最终项目应包含：</p>
+<ol><li>问题定义和不适用范围。</li><li>数据来源、许可、时间范围与已知偏差。</li><li>简单基线、模型、预处理与完整评估。</li><li>错误分组和典型失败案例。</li><li>可复现环境、运行命令和模型版本。</li><li>上线前需要的人工复核、监控和回退方案。</li></ol>
+<h2 id="section-10">常见误区检查</h2>
+<ul><li>准确率高不等于业务可用，先看类别分布和错误成本。</li><li>特征重要不等于因果，相关关系不能直接推出干预效果。</li><li>调参次数越多越需要独立测试集，防止对测试集过拟合。</li><li>Notebook 能运行不等于项目可复现，补齐环境、数据与执行顺序。</li><li>模型输出不是自动决策授权，高风险场景必须保留人工复核。</li></ul>
+<h2 id="section-11">来源与许可</h2>
+<p>上游 Copyright (c) Microsoft Corporation，采用 <a href="https://github.com/microsoft/ML-For-Beginners/blob/de2d4e12236445198213a0711855e348e7253cd4/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>。本站重新编排 8 周路线，新增实践产出、检查点和风险提示，仅引用课程结构与固定版本链接。</p>
+<p>MIT 许可要点：保留版权与许可声明后可使用、复制、修改、合并、发布、分发、再许可和销售；软件按“原样”提供，不附带明示或默示担保。完整法律文本以上游 LICENSE 为准。</p></article><section class="topic-download"><h2>离线保存这份精选导览</h2><p>关注公众号「日拱一卒」，发送口令「机器学习」，按提示验证后下载 Markdown 或 PDF。</p><a class="button" href="/download/ml-for-beginners-guide/">前往下载</a></section><section class="topic-related-blog"><h2>继续阅读实战教程</h2>
+<p><strong>继续阅读：AI、Agent 与本地模型实战</strong></p><p>回到主站，查看 AI 工具、Agent、MCP、本地模型和 AI 编程项目实战。</p>
+<a class="button secondary-light" href="https://jackssybin.cn/topics/ai-agent.html" target="_blank" rel="noopener noreferrer">前往技术博客</a></section></main>
+<footer class="site-footer">真跑通，才推荐 · 来源与许可见各资料页</footer></body></html>

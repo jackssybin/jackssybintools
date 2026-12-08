@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="JavaScript 算法与数据结构 8 周学习路线，覆盖复杂度、链表、树、排序、回溯、动态规划、图和 Jest 边界测试，附 Markdown/PDF。"><link rel="canonical" href="https://tools.jackssybin.cn/topics/javascript-algorithms-roadmap/">
+<meta property="og:type" content="article"><meta property="og:title" content="JavaScript 算法与数据结构学习路线：8 周实践清单｜日拱资料馆"><meta property="og:description" content="JavaScript 算法与数据结构 8 周学习路线，覆盖复杂度、链表、树、排序、回溯、动态规划、图和 Jest 边界测试，附 Markdown/PDF。"><meta property="og:url" content="https://tools.jackssybin.cn/topics/javascript-algorithms-roadmap/"><meta property="og:image" content="https://tools.jackssybin.cn/assets/topics/javascript-algorithms-roadmap-cover.svg">
+<title>JavaScript 算法与数据结构学习路线：8 周实践清单｜日拱资料馆</title><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/assets/topic.css"><link rel="stylesheet" href="/assets/topic-table.css"><script src="/assets/site.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "JavaScript 算法与数据结构学习路线", "description": "JavaScript 算法与数据结构 8 周学习路线，覆盖复杂度、链表、树、排序、回溯、动态规划、图和 Jest 边界测试，附 Markdown/PDF。", "datePublished": "2026-11-10T00:00:00+08:00", "dateModified": "2026-11-10T00:00:00+08:00", "inLanguage": "zh-CN", "mainEntityOfPage": "https://tools.jackssybin.cn/topics/javascript-algorithms-roadmap/", "url": "https://tools.jackssybin.cn/topics/javascript-algorithms-roadmap/", "image": ["https://tools.jackssybin.cn/assets/topics/javascript-algorithms-roadmap-cover.svg"], "author": {"@type": "Organization", "name": "日拱资料馆"}, "publisher": {"@type": "Organization", "name": "日拱资料馆"}, "license": "https://github.com/trekhleb/javascript-algorithms/blob/85293e3e2b88f4d2ce330d956b139cf628aa1e82/LICENSE", "isBasedOn": "https://github.com/trekhleb/javascript-algorithms/tree/85293e3e2b88f4d2ce330d956b139cf628aa1e82"}</script></head>
+<body data-resource="javascript-algorithms-roadmap"><header class="site-header"><a class="brand" href="/">日拱资料馆</a><nav><a href="/resources/">全部资料</a><a href="/topics/">专题导读</a><a href="/about.html">关于</a><a href="https://jackssybin.cn/topics/open-source-review.html">开源实测</a><a href="https://jackssybin.cn/services/">服务与合作</a><a href="/life/">人生指南</a></nav></header>
+<main class="shell topic-shell"><section class="topic-hero"><p class="eyebrow">CURATED GUIDE · 固定上游版本</p><h1>JavaScript 算法与数据结构学习路线</h1><p class="lead-text">用 8 周串联复杂度、核心数据结构、经典算法和项目练习，配固定版本源码入口、边界测试与自测清单。</p>
+<img class="topic-cover" src="https://tools.jackssybin.cn/assets/topics/javascript-algorithms-roadmap-cover.svg" alt="JavaScript 算法与数据结构学习路线封面" width="800" height="420" decoding="async">
+<div class="actions"><a class="button" href="/download/javascript-algorithms-roadmap/">获取 Markdown / PDF</a><a class="button secondary-light" href="/resources/javascript-algorithms-roadmap/">来源与许可</a></div></section>
+<article class="topic-content"><blockquote>这是一份以动手实现和边界测试为主线的 8 周导览。它不替代上游源码，也不要求先刷几百道题；每周只聚焦一组概念，并留下能运行、能解释、能复测的练习产出。</blockquote>
+<h2 id="section-1">你最终会获得什么</h2>
+<ul><li>能用大 O 表示法说明常见操作的时间与空间成本，不再只凭代码行数判断快慢。</li><li>能用 JavaScript 实现链表、栈、队列、哈希表、堆、树和图，并解释各自的适用场景。</li><li>能识别二分查找、分治、回溯、动态规划、广度优先搜索和深度优先搜索的基本结构。</li><li>能为空输入、单元素、重复值、异常分支和大规模输入编写测试。</li><li>能完成一个依赖任务调度器，把队列、优先队列、图和拓扑排序组合成完整项目。</li></ul>
+<h2 id="section-2">1. 开始之前：准备环境与学习方法</h2>
+<h3 id="section-3">先修知识</h3>
+<p>开始路线前，确认自己已经理解变量与函数、数组和对象、<code>Map</code> 与 <code>Set</code>、类、模块、递归以及基本异常处理。暂时不熟悉异步编程不影响本路线；先掌握同步数据结构，再学习复杂应用。</p>
+<p>上游固定版本要求 <strong>Node.js 22 或更高版本、npm 10 或更高版本</strong>。以下命令会取得完整仓库并切换到本文核对的 Commit：</p>
+<pre><code>git clone https://github.com/trekhleb/javascript-algorithms.git
+cd javascript-algorithms
+git checkout 85293e3e2b88f4d2ce330d956b139cf628aa1e82
+npm ci
+npm test -- --runInBand</code></pre>
+<p>上游提供<a href="https://github.com/trekhleb/javascript-algorithms/blob/85293e3e2b88f4d2ce330d956b139cf628aa1e82/README.zh-CN.md" target="_blank" rel="noopener noreferrer">简体中文说明</a>。建议先读任务说明和测试，再独立实现，最后才对照源码；不要从复制答案开始。</p>
+<h3 id="section-4">每个主题的固定练习循环</h3>
+<ol><li><strong>描述问题</strong>：写清输入、输出、约束、边界和是否允许修改原数据。</li><li><strong>先猜成本</strong>：在实现前写下预期时间复杂度和额外空间复杂度。</li><li><strong>写最小实现</strong>：先让普通样例通过，再处理空输入、重复值和异常分支。</li><li><strong>补自动化测试</strong>：至少包含一个正常用例、三个边界用例和一个反例。</li><li><strong>对照与复述</strong>：比较上游实现，合上书重新解释关键不变量，并记录自己曾犯的错误。</li></ol>
+<p>每周建议投入 5–7 小时：两次各 60–90 分钟用于学习，两次用于编码，最后一次只做测试和复盘。时间不足时减少主题数量，不省略测试。</p>
+<h2 id="section-5">2. 复杂度：先学会比较方案</h2>
+<p>大 O 描述输入规模增长时资源消耗的增长趋势，不等于某一次运行的精确毫秒数。<code>O(1)</code> 也可能比小输入下的 <code>O(n)</code> 慢，比较方案时必须同时说明数据规模和常数开销。</p>
+<ul><li><code>O(1)</code>：哈希表的平均查找、栈顶读取。</li><li><code>O(log n)</code>：有序数组上的二分查找、平衡二叉搜索树的典型操作。</li><li><code>O(n)</code>：遍历数组、单向链表查找。</li><li><code>O(n log n)</code>：归并排序，以及比较排序中常见的高效方案。</li><li><code>O(n²)</code>：对所有元素两两比较的朴素算法。</li><li><code>O(2ⁿ)</code>：没有缓存且每一步产生两个分支的朴素递归。</li></ul>
+<p>分析递归时，同时写出<strong>单次调用成本、调用次数和递归深度</strong>。分析空间时，不遗漏递归调用栈、辅助数组、字符串拼接和返回值本身。</p>
+<p><strong>练习</strong>：分别写出一个 <code>O(n)</code> 和一个 <code>O(n²)</code> 的重复元素检测函数，用相同输入比较结果；再使用 <code>Set</code> 改进方案，并说明平均成本为什么变化。</p>
+<h2 id="section-6">3. 八周学习路线</h2>
+<h3 id="section-7">第 1 周：链表、栈与队列——理解引用和顺序</h3>
+<p>精选入口：<a href="https://github.com/trekhleb/javascript-algorithms/tree/85293e3e2b88f4d2ce330d956b139cf628aa1e82/src/data-structures/linked-list)、[栈](https://github.com/trekhleb/javascript-algorithms/tree/85293e3e2b88f4d2ce330d956b139cf628aa1e82/src/data-structures/stack)、[队列](https://github.com/trekhleb/javascript-algorithms/tree/85293e3e2b88f4d2ce330d956b139cf628aa1e82/src/data-structures/queue" target="_blank" rel="noopener noreferrer">单向链表</a>。</p>
+<ul><li>画出节点与 <code>next</code> 引用的变化，再实现链表追加、查找、删除和反向遍历。</li><li>用栈实现括号匹配，用队列模拟按到达顺序处理任务。</li><li>比较链表头部操作与数组 <code>push</code>、<code>shift</code>、<code>unshift</code> 的成本。</li><li><strong>本周产出</strong>：一个支持 <code>toArray()</code> 的单向链表，以及括号匹配的 Jest 测试。</li><li><strong>过关标准</strong>：删除头节点、尾节点、唯一节点和不存在节点时，行为都可解释且有测试。</li></ul>
+<h3 id="section-8">第 2 周：哈希表、堆与优先队列——按特征选结构</h3>
+<p>精选入口：<a href="https://github.com/trekhleb/javascript-algorithms/tree/85293e3e2b88f4d2ce330d956b139cf628aa1e82/src/data-structures/hash-table)、[堆](https://github.com/trekhleb/javascript-algorithms/tree/85293e3e2b88f4d2ce330d956b139cf628aa1e82/src/data-structures/heap)、[优先队列](https://github.com/trekhleb/javascript-algorithms/tree/85293e3e2b88f4d2ce330d956b139cf628aa1e82/src/data-structures/priority-queue" target="_blank" rel="noopener noreferrer">哈希表</a>。</p>
+<ul><li>用 <code>Map</code> 完成词频统计，再实现一个简化哈希表，观察碰撞为何需要处理。</li><li>在最小堆中维护父节点不大于子节点的性质，逐层画出插入和删除过程。</li><li>比较“每次排序取最值”和“堆中取最值”的总成本。</li><li><strong>本周产出</strong>：一个支持插入、读取堆顶、删除堆顶的最小堆。</li><li><strong>过关标准</strong>：重复优先级、空堆删除和大量降序输入均有明确行为。</li></ul>
+<h3 id="section-9">第 3 周：二叉搜索树、树遍历与前缀树——掌握递归结构</h3>
+<p>精选入口：<a href="https://github.com/trekhleb/javascript-algorithms/tree/85293e3e2b88f4d2ce330d956b139cf628aa1e82/src/data-structures/tree/binary-search-tree)、[树深度优先搜索](https://github.com/trekhleb/javascript-algorithms/tree/85293e3e2b88f4d2ce330d956b139cf628aa1e82/src/algorithms/tree/depth-first-search)、[树广度优先搜索](https://github.com/trekhleb/javascript-algorithms/tree/85293e3e2b88f4d2ce330d956b139cf628aa1e82/src/algorithms/tree/breadth-first-search)、[前缀树](https://github.com/trekhleb/javascript-algorithms/tree/85293e3e2b88f4d2ce330d956b139cf628aa1e82/src/data-structures/trie" target="_blank" rel="noopener noreferrer">二叉搜索树</a>。</p>
+<ul><li>写出二叉搜索树查找所依赖的左小右大不变量，并讨论重复值策略。</li><li>实现前序、中序、后序和层序遍历，比较递归与显式栈两种思路。</li><li>用前缀树实现单词插入、完整单词查找和前缀查找，区分“节点存在”与“单词结束”。</li><li><strong>本周产出</strong>：一棵可插入、查找和按中序输出的二叉搜索树。</li><li><strong>过关标准</strong>：能解释极度倾斜时查找为何退化，并能写出对应输入序列。</li></ul>
+<h3 id="section-10">第 4 周：查找与排序——比较不变量和成本</h3>
+<p>精选入口：<a href="https://github.com/trekhleb/javascript-algorithms/tree/85293e3e2b88f4d2ce330d956b139cf628aa1e82/src/algorithms/search/linear-search)、[二分查找](https://github.com/trekhleb/javascript-algorithms/tree/85293e3e2b88f4d2ce330d956b139cf628aa1e82/src/algorithms/search/binary-search)、[插入排序](https://github.com/trekhleb/javascript-algorithms/tree/85293e3e2b88f4d2ce330d956b139cf628aa1e82/src/algorithms/sorting/insertion-sort)、[归并排序](https://github.com/trekhleb/javascript-algorithms/tree/85293e3e2b88f4d2ce330d956b139cf628aa1e82/src/algorithms/sorting/merge-sort)、[快速排序](https://github.com/trekhleb/javascript-algorithms/tree/85293e3e2b88f4d2ce330d956b139cf628aa1e82/src/algorithms/sorting/quick-sort)、[堆排序](https://github.com/trekhleb/javascript-algorithms/tree/85293e3e2b88f4d2ce330d956b139cf628aa1e82/src/algorithms/sorting/heap-sort" target="_blank" rel="noopener noreferrer">线性搜索</a>。</p>
+<ul><li>使用左闭右闭或左闭右开区间实现二分查找，全篇保持同一种区间定义。</li><li>手写归并过程，理解分治如何把大问题拆小，再合并有序结果。</li><li>比较插入、归并、快速和堆排序的平均成本、最坏成本、额外空间与稳定性。</li><li>注意 JavaScript 默认 <code>Array.prototype.sort()</code> 的字符串排序规则；数字排序需要明确比较函数。</li><li><strong>本周产出</strong>：统一测试套件下的一种二分查找和两种排序实现。</li><li><strong>过关标准</strong>：空数组、单元素、全相等、已排序、逆序和含负数输入全部通过。</li></ul>
+<h3 id="section-11">第 5 周：递归、分治与回溯——管理搜索状态</h3>
+<p>精选入口：<a href="https://github.com/trekhleb/javascript-algorithms/tree/85293e3e2b88f4d2ce330d956b139cf628aa1e82/src/algorithms/uncategorized/recursive-staircase)、[汉诺塔](https://github.com/trekhleb/javascript-algorithms/tree/85293e3e2b88f4d2ce330d956b139cf628aa1e82/src/algorithms/uncategorized/hanoi-tower)、[组合](https://github.com/trekhleb/javascript-algorithms/tree/85293e3e2b88f4d2ce330d956b139cf628aa1e82/src/algorithms/sets/combinations" target="_blank" rel="noopener noreferrer">递归爬楼梯</a>、<a href="https://github.com/trekhleb/javascript-algorithms/tree/85293e3e2b88f4d2ce330d956b139cf628aa1e82/src/algorithms/uncategorized/n-queens" target="_blank" rel="noopener noreferrer">N 皇后</a>。</p>
+<ul><li>每个递归函数先写终止条件，再写本层选择、下一层问题和状态恢复。</li><li>用递归树分析汉诺塔，观察子问题数量与层数如何决定总调用量。</li><li>实现组合搜索，在每次“选择—递归—撤销选择”前后检查共享状态。</li><li>在 N 皇后中用列和对角线集合提前剪枝，而不是生成全部排列后再过滤。</li><li><strong>本周产出</strong>：一个带选择追踪日志的组合生成器。</li><li><strong>过关标准</strong>：任意递归返回后，候选列表和已用标记都恢复到进入前状态。</li></ul>
+<h3 id="section-12">第 6 周：动态规划——识别重复子问题</h3>
+<p>精选入口：<a href="https://github.com/trekhleb/javascript-algorithms/tree/85293e3e2b88f4d2ce330d956b139cf628aa1e82/src/algorithms/sets/maximum-subarray)、[最长公共子序列](https://github.com/trekhleb/javascript-algorithms/tree/85293e3e2b88f4d2ce330d956b139cf628aa1e82/src/algorithms/sets/longest-common-subsequence)、[背包问题](https://github.com/trekhleb/javascript-algorithms/tree/85293e3e2b88f4d2ce330d956b139cf628aa1e82/src/algorithms/sets/knapsack-problem" target="_blank" rel="noopener noreferrer">最大子数组</a>。</p>
+<ul><li>先用朴素递归暴露重复子问题，再选择记忆化搜索或递推填表。</li><li>写清状态含义、转移方程、初始值和遍历顺序，不只背代码模板。</li><li>用滚动数组优化空间前，先保存正确版本作为对照，并确认本轮不会被旧值覆盖。</li><li>区分“所有元素为正数”和“允许全为负数”时的最大子数组答案。</li><li><strong>本周产出</strong>：最长公共子序列长度的递推实现及一张手工状态表。</li><li><strong>过关标准</strong>：空序列、完全不相同、完全相等等边界都能从状态定义推出答案。</li></ul>
+<h3 id="section-13">第 7 周：图搜索与最短路径——处理连接关系</h3>
+<p>精选入口：<a href="https://github.com/trekhleb/javascript-algorithms/tree/85293e3e2b88f4d2ce330d956b139cf628aa1e82/src/data-structures/graph)、[图广度优先搜索](https://github.com/trekhleb/javascript-algorithms/tree/85293e3e2b88f4d2ce330d956b139cf628aa1e82/src/algorithms/graph/breadth-first-search)、[图深度优先搜索](https://github.com/trekhleb/javascript-algorithms/tree/85293e3e2b88f4d2ce330d956b139cf628aa1e82/src/algorithms/graph/depth-first-search)、[拓扑排序](https://github.com/trekhleb/javascript-algorithms/tree/85293e3e2b88f4d2ce330d956b139cf628aa1e82/src/algorithms/graph/topological-sorting)、[Dijkstra](https://github.com/trekhleb/javascript-algorithms/tree/85293e3e2b88f4d2ce330d956b139cf628aa1e82/src/algorithms/graph/dijkstra" target="_blank" rel="noopener noreferrer">图</a>。</p>
+<ul><li>用邻接表表示稀疏图，明确有向或无向、是否允许重边和自环。</li><li>BFS 使用队列求无权图最少边数，DFS 使用递归或显式栈探索连通分量。</li><li>在入队或发现节点时标记已访问，避免环导致重复处理。</li><li>用入度和队列实现拓扑排序；结果数量少于节点总数时检查环。</li><li>只在边权满足非负要求时使用 Dijkstra，并记录前驱节点以恢复路径。</li><li><strong>本周产出</strong>：支持添加边、BFS、DFS 和环检测的有向图。</li><li><strong>过关标准</strong>：孤立节点、不连通图、环和不可达目标均有测试。</li></ul>
+<h3 id="section-14">第 8 周：综合项目与面试表达——把知识连起来</h3>
+<p>本周不增加新算法，完成一个“带优先级的依赖任务调度器”：任务有名称、优先级和前置依赖；只有依赖完成后才能执行，同批可执行任务按优先级选择。</p>
+<ul><li>用 <code>Map</code> 保存任务，用邻接表保存依赖，用入度判断是否可执行。</li><li>用最小堆选择当前最高优先级任务，用拓扑过程检测循环依赖。</li><li>对重复任务名、未知依赖、自依赖、空任务列表和不可达任务返回明确错误。</li><li>在 README 中解释数据结构选择、关键不变量、时间复杂度和空间复杂度。</li><li>录制或口述五分钟讲解：先讲问题，再讲方案、权衡、测试和一次失败调试。</li><li><strong>最终验收</strong>：实现、测试、复杂度说明和示例运行记录齐全，不依赖复制上游代码才能讲清楚。</li></ul>
+<h2 id="section-15">4. 测试清单：正确性先于技巧</h2>
+<p>上游使用 Jest。为自己的实现建立统一样例，让不同算法在相同输入上接受同样检查，而不是只验证一个演示数组。</p>
+<pre><code>test.each([
+  [[], []],
+  [[3], [3]],
+  [[2, 2, 2], [2, 2, 2]],
+  [[1, 2, 3], [1, 2, 3]],
+  [[3, -1, 2], [-1, 2, 3]],
+])(&#x27;sorts %p&#x27;, (input, expected) =&gt; {
+  expect(mySort(input)).toEqual(expected);
+});</code></pre>
+<p>每个主题至少检查以下项目：</p>
+<ul><li><strong>规模</strong>：空输入、单元素、小输入和足以暴露性能问题的大输入。</li><li><strong>数据形态</strong>：重复值、负值、已排序、逆序、极度倾斜或不连通。</li><li><strong>修改语义</strong>：函数是否修改原数组、共享节点或调用方提供的对象。</li><li><strong>错误路径</strong>：不存在的节点、非法参数、不可达目标和循环依赖。</li><li><strong>结果性质</strong>：排序结果可复验，路径连续，调度不违反依赖，递归后状态已恢复。</li></ul>
+<p>性能测试单独记录环境、输入规模和重复次数，不把一次 <code>console.time()</code> 当作复杂度证明。</p>
+<h2 id="section-16">5. JavaScript 常见陷阱</h2>
+<ul><li><strong>数字排序</strong>：<code>sort()</code> 默认按字符串比较；数字场景显式传入 <code>(a, b) =&gt; a - b</code>。</li><li><strong>数组头部操作</strong>：<code>shift()</code> 和 <code>unshift()</code> 通常需要移动剩余元素，不要误写成 <code>O(1)</code>。</li><li><strong>对象引用</strong>：复制数组或节点列表不一定复制节点本身；回溯时明确需要浅拷贝还是重建状态。</li><li><strong>递归深度</strong>：过深递归可能耗尽调用栈；大输入可改用显式栈或迭代。</li><li><strong>浮点与整数</strong>：位运算会转换为 32 位整数，不能无条件替代安全整数范围内的算术。</li><li><strong>原地修改</strong>：遍历数组时 <code>splice()</code> 会改变后续索引；先定义修改策略再写循环。</li><li><strong>测试相等</strong>：Jest 的 <code>toBe()</code> 检查引用，数组和对象内容比较通常使用 <code>toEqual()</code>。</li></ul>
+<h2 id="section-17">6. 自测：不看答案能否讲清楚</h2>
+<p>完成 8 周后，随机抽取以下问题。能写代码之外，还要能说明约束和权衡：</p>
+<ol><li>为什么有序数组可以二分查找，而单向链表通常不适合同样优化？</li><li>删除单向链表节点时，为什么头节点和尾节点需要分别检查？</li><li>堆为什么适合反复取最值，却不适合任意元素快速查找？</li><li>二分查找的区间定义如何影响左右边界更新和终止条件？</li><li>回溯中的“撤销选择”具体恢复哪些状态？浅拷贝是否足够？</li><li>动态规划的状态、转移、初始值和遍历顺序分别是什么？</li><li>BFS 为什么能得到无权图最少边数？已访问标记应何时设置？</li><li>拓扑排序为什么能检测环？Dijkstra 为什么要求非负边权？</li><li>你的调度器如何处理多个合法执行顺序，测试是否过度依赖某一种顺序？</li><li>如果输入扩大 100 倍，哪一步最先成为瓶颈，如何用复杂度分析和测量验证？</li></ol>
+<p>不能回答的问题回到对应周补一个最小实验，不盲目增加刷题数量。</p>
+<h2 id="section-18">7. 来源、版本与许可</h2>
+<ul><li>上游项目：<a href="https://github.com/trekhleb/javascript-algorithms/tree/85293e3e2b88f4d2ce330d956b139cf628aa1e82" target="_blank" rel="noopener noreferrer">trekhleb/javascript-algorithms</a>。</li><li>固定 Commit：<code>85293e3e2b88f4d2ce330d956b139cf628aa1e82</code>。</li><li>上游作者与版权：Oleksii Trekhleb，Copyright (c) 2018 Oleksii Trekhleb。</li><li>上游许可：<a href="https://github.com/trekhleb/javascript-algorithms/blob/85293e3e2b88f4d2ce330d956b139cf628aa1e82/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>。</li></ul>
+<p>本文依据上游固定版本的目录、主题和仓库使用方式重新编写学习顺序、练习与自测，不复制其算法实现。上游源码、测试和文档的再利用遵循其 MIT 许可；本文中的外部链接仅作为对应版本的阅读入口。</p></article><section class="topic-download"><h2>离线保存这份精选导览</h2><p>关注公众号「日拱一卒」，发送口令「JS算法」，按提示验证后下载 Markdown 或 PDF。</p><a class="button" href="/download/javascript-algorithms-roadmap/">前往下载</a></section></main>
+<footer class="site-footer">真跑通，才推荐 · 来源与许可见各资料页</footer></body></html>

@@ -1,0 +1,15 @@
+[Unit]
+Description=Jackssybin Tools Expired Data Cleanup
+
+[Service]
+Type=oneshot
+User=tools
+Group=tools
+WorkingDirectory=/opt/tools
+Environment=TOOLS_DB_PATH=/var/lib/tools/data/tools.db
+ExecStart=/opt/tools/tools-cleanup
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/tools

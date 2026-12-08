@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="计算机系统基础中文导览，串联 Nand2Tetris、OSTEP 和计算机网络，附实验顺序、环境准备、跨层复盘和验收清单。"><link rel="canonical" href="https://tools.jackssybin.cn/topics/cs-systems-foundations/">
+<meta property="og:type" content="article"><meta property="og:title" content="计算机系统基础：组成、操作系统、网络学习路线｜日拱资料馆"><meta property="og:description" content="计算机系统基础中文导览，串联 Nand2Tetris、OSTEP 和计算机网络，附实验顺序、环境准备、跨层复盘和验收清单。"><meta property="og:url" content="https://tools.jackssybin.cn/topics/cs-systems-foundations/"><meta property="og:image" content="https://tools.jackssybin.cn/assets/topics/cs-systems-foundations-cover.svg">
+<title>计算机系统基础：组成、操作系统、网络学习路线｜日拱资料馆</title><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/assets/topic.css"><link rel="stylesheet" href="/assets/topic-table.css"><script src="/assets/site.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "计算机系统基础：组成、操作系统与网络", "description": "计算机系统基础中文导览，串联 Nand2Tetris、OSTEP 和计算机网络，附实验顺序、环境准备、跨层复盘和验收清单。", "datePublished": "2026-12-01T00:00:00+08:00", "dateModified": "2026-12-01T00:00:00+08:00", "inLanguage": "zh-CN", "mainEntityOfPage": "https://tools.jackssybin.cn/topics/cs-systems-foundations/", "url": "https://tools.jackssybin.cn/topics/cs-systems-foundations/", "image": ["https://tools.jackssybin.cn/assets/topics/cs-systems-foundations-cover.svg"], "author": {"@type": "Organization", "name": "日拱资料馆"}, "publisher": {"@type": "Organization", "name": "日拱资料馆"}, "license": "https://github.com/ossu/computer-science/blob/8f8272b1d378d31494240aa1d667aa6b045c6552/LICENSE", "isBasedOn": "https://github.com/ossu/computer-science/tree/8f8272b1d378d31494240aa1d667aa6b045c6552"}</script></head>
+<body data-resource="cs-systems-foundations"><header class="site-header"><a class="brand" href="/">日拱资料馆</a><nav><a href="/resources/">全部资料</a><a href="/topics/">专题导读</a><a href="/about.html">关于</a><a href="https://jackssybin.cn/topics/open-source-review.html">开源实测</a><a href="https://jackssybin.cn/services/">服务与合作</a><a href="/life/">人生指南</a></nav></header>
+<main class="shell topic-shell"><section class="topic-hero"><p class="eyebrow">CURATED GUIDE · 固定上游版本</p><h1>计算机系统基础：组成、操作系统与网络</h1><p class="lead-text">串联 Nand2Tetris、OSTEP 与计算机网络，用分层实验解释程序、操作系统和网络如何协作。</p>
+<img class="topic-cover" src="https://tools.jackssybin.cn/assets/topics/cs-systems-foundations-cover.svg" alt="计算机系统基础：组成、操作系统与网络封面" width="800" height="420" decoding="async">
+<div class="actions"><a class="button" href="/download/cs-systems-foundations/">获取 Markdown / PDF</a><a class="button secondary-light" href="/resources/cs-systems-foundations/">来源与许可</a></div></section>
+<article class="topic-content"><blockquote>这份导览把 OSSU Core systems 串成“硬件如何工作、程序如何运行、操作系统如何管理资源、网络如何传输数据”的实践路线。重点不是分别看完四套材料，而是能解释并验证一次计算跨层发生的过程。</blockquote>
+<h2 id="section-1">开始前准备什么</h2>
+<p>核心系统会同时遇到新语言、陌生工具和多层次概念。先准备基础编程、命令行、Git 和调试环境，避免把工具问题误判为系统原理不理解。</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">能力</th><th scope="col">最低准备</th><th scope="col">验证方式</th></tr></thead><tbody><tr><td>编程</td><td>能读写函数、数组、结构体或等价数据结构</td><td>独立实现并测试一个小工具</td></tr><tr><td>C 类语言</td><td>后续 Nand2Tetris 和系统实验需要按课程要求补语法、指针和内存</td><td>用调试器观察变量、地址和函数调用</td></tr><tr><td>命令行与构建</td><td>文件导航、重定向、Git、Make 或课程指定构建工具</td><td>从干净目录完成一次构建与测试</td></tr><tr><td>数学与网络基础</td><td>布尔代数；网络课还需要代数和概率基础</td><td>能解释真值表、比例、平均值和简单随机性</td></tr></tbody></table></div>
+<p>工具基础可配合本站<a href="https://tools.jackssybin.cn/topics/command-line-essentials/" target="_blank" rel="noopener noreferrer">命令行安全实践</a>。不要在生产服务器或他人网络上做课程实验；使用本地虚拟机、容器或课程明确提供的环境。</p>
+<h2 id="section-2">课程主线与阶段产出</h2>
+<p>下表周期和投入来自 OSSU 固定版本，是历史参考而不是完成承诺。先完成每层的代表实验，再进入下一层。</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">阶段</th><th scope="col">课程入口</th><th scope="col">参考投入</th><th scope="col">代表产出</th></tr></thead><tbody><tr><td>从逻辑门到计算机</td><td><a href="https://www.nand2tetris.org/" target="_blank" rel="noopener noreferrer">Nand2Tetris 官方入口</a></td><td>第一部分 6 周，每周 7–13 小时</td><td>逻辑部件、CPU 与机器级运行解释</td></tr><tr><td>从机器到软件接口</td><td>Nand2Tetris Part II</td><td>6 周，每周 12–18 小时</td><td>汇编、虚拟机或编译相关实验记录</td></tr><tr><td>操作系统</td><td><a href="https://github.com/ossu/computer-science/blob/8f8272b1d378d31494240aa1d667aa6b045c6552/coursepages/ostep/README.md" target="_blank" rel="noopener noreferrer">OSTEP 导览</a></td><td>10–12 周，每周 6–10 小时</td><td>虚拟化、并发和持久化实验及测试</td></tr><tr><td>计算机网络</td><td><a href="https://gaia.cs.umass.edu/kurose_ross/online_lectures.htm" target="_blank" rel="noopener noreferrer">Computer Networking 课程材料</a></td><td>8 周，每周 4–12 小时</td><td>分层图、抓包分析和网络程序</td></tr></tbody></table></div>
+<p>上游同时列出第二部分课程入口和计算机网络备选说明，见<a href="https://github.com/ossu/computer-science/blob/8f8272b1d378d31494240aa1d667aa6b045c6552/README.md#core-systems" target="_blank" rel="noopener noreferrer">Core systems 固定课程表</a>。不要仅凭表中周期连续重叠多门高投入实验课。</p>
+<h2 id="section-3">第一层：从逻辑门到机器执行</h2>
+<p>从布尔逻辑、组合电路、时序电路逐步走到存储器、指令和 CPU。学习每层时都画出输入、输出和状态变化，避免把多个项目做成互不关联的提交。</p>
+<ul><li>为逻辑部件建立真值表或等价行为测试，覆盖边界组合。</li><li>解释时钟、寄存器和内存如何形成可保存状态的机器。</li><li>选择几条指令，手工追踪取指、译码、执行和写回。</li><li>出现错误时先缩小到具体部件，再检查连接和时序。</li></ul>
+<p><strong>阶段验收</strong>：给定一段简短机器码或汇编，能说明它使用了哪些部件、修改了哪些状态，并用实验验证。</p>
+<h2 id="section-4">第二层：理解机器与高级语言的接口</h2>
+<p>第二阶段把机器能力与软件抽象连接起来。重点不是背虚拟机或编译器术语，而是观察高级语言结构如何逐步转换为更低层操作。</p>
+<ul><li>为算术、条件、循环、函数调用和对象结构建立对应关系。</li><li>保存中间表示或关键转换结果，解释每次转换保持什么语义。</li><li>对生成结果运行端到端测试，不只检查转换器是否返回成功。</li><li>公开作业前核对课程规定，不上传明确禁止公开的实现。</li></ul>
+<p><strong>阶段验收</strong>：用一个小程序展示源代码、中间结果和机器执行之间的关系，并解释至少一个转换中的设计取舍。</p>
+<h2 id="section-5">第三层：操作系统管理什么</h2>
+<p>操作系统学习可围绕虚拟化、并发和持久化三个问题展开。读概念时同步做小规模实验，观察抽象如何在真实程序中生效。</p>
+<ol><li><strong>虚拟化</strong>：解释进程、地址空间、调度、系统调用和内存分配；用实验观察隔离与共享。</li><li><strong>并发</strong>：区分竞态、死锁、同步和原子性；测试不能只靠多运行几次“看起来没问题”。</li><li><strong>持久化</strong>：解释文件、目录、日志、崩溃一致性和 I/O 成本；不要对重要磁盘直接做破坏性实验。</li><li><strong>调试</strong>：保留构建参数、输入、预期、实际和最小复现，让偶发问题可以被讨论。</li></ol>
+<p><strong>阶段验收</strong>：完成一个课程允许的实验，包含自动化或可重复测试、失败边界和对操作系统机制的口头解释。</p>
+<h2 id="section-6">第四层：把网络当作分层系统</h2>
+<p>网络课按应用层到链路层建立分层模型。抓包和编程实验用来回答具体问题，例如一次连接如何建立、丢包如何表现、域名解析发生在哪里，而不是收集截图。</p>
+<ul><li>画出应用、传输、网络、链路和物理层的责任与边界。</li><li>对一次自己发起且获授权的抓包，标出地址、端口、序号、确认和重传等字段。</li><li>用简单客户端和服务器验证协议格式、超时、半关闭和错误处理。</li><li>比较 TCP 与 UDP 时同时讨论可靠性、顺序、开销和应用责任。</li></ul>
+<p>需要实验入口时可使用上游列出的<a href="https://gaia.cs.umass.edu/kurose_ross/wireshark.php" target="_blank" rel="noopener noreferrer">Wireshark Labs</a>。只分析自己的实验流量或公开练习文件，不采集他人隐私数据。</p>
+<h2 id="section-7">一次跨层综合复盘</h2>
+<p>选择一个自己实现的网络小工具，从一次请求开始复盘：高级语言调用如何进入套接字和系统调用，操作系统如何调度进程与管理缓冲区，数据如何经过协议栈和物理设备，响应又如何返回。</p>
+<p>不要求实现真实硬件或完整内核，但必须标出哪些环节由实验验证、哪些来自课程材料、哪些仍是推测。这样的边界比一张看似完整的知识图谱更可靠。</p>
+<h2 id="section-8">完成前的总验收</h2>
+<ul><li>能解释逻辑部件、指令、内存和 CPU 如何协作执行程序。</li><li>能说明高级语言结构与低层表示之间的至少一条转换路径。</li><li>能通过实验解释进程、内存、并发或文件系统中的核心机制。</li><li>能读懂一次授权抓包，并把字段放回网络分层模型。</li><li>所有项目都有可复现环境、测试、已知限制和公开权限检查。</li></ul>
+<h2 id="section-9">来源、版本与许可</h2>
+<ul><li>上游项目：<a href="https://github.com/ossu/computer-science/tree/8f8272b1d378d31494240aa1d667aa6b045c6552" target="_blank" rel="noopener noreferrer">ossu/computer-science 固定版本</a>。</li><li>课程范围：<a href="https://github.com/ossu/computer-science/blob/8f8272b1d378d31494240aa1d667aa6b045c6552/README.md#core-systems" target="_blank" rel="noopener noreferrer">Core systems</a>。</li><li>固定 Commit：<code>8f8272b1d378d31494240aa1d667aa6b045c6552</code>。</li><li>上游版权：Copyright (c) 2015-2023 Open Source Society University；上游采用 <a href="https://github.com/ossu/computer-science/blob/8f8272b1d378d31494240aa1d667aa6b045c6552/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>。</li></ul>
+<p>本文依据固定版本重新编写环境准备、实验顺序、跨层复盘和验收标准，不复制外部教材、作业或答案。各课程、软件、数据集与平台分别遵循自己的许可、费用和实验授权规则。</p></article><section class="topic-download"><h2>离线保存这份精选导览</h2><p>关注公众号「日拱一卒」，发送口令「系统基础」，按提示验证后下载 Markdown 或 PDF。</p><a class="button" href="/download/cs-systems-foundations/">前往下载</a></section></main>
+<footer class="site-footer">真跑通，才推荐 · 来源与许可见各资料页</footer></body></html>
