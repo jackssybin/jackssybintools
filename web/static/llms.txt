@@ -12,6 +12,7 @@
 
 - [技术网站 SEO 与 GEO 实施清单 v1.0](https://tools.jackssybin.cn/topics/technical-seo-geo-checklist/): 面向技术博客、文档站与资料站的 SEO/GEO 清单，覆盖规范 URL、真实 lastmod、内容抽取、结构化数据和度量闭环。
 - [开源 AI 视频工具实测选型表 v1.1](https://tools.jackssybin.cn/topics/ai-video-tool-selection/): 对比 Papermorph、charles-video-maker 与 anything2explainer 的适用任务、环境门槛、真实产出、成本和商用边界，明确区分本机实测与源码拆解。
+- [Handraw Studio 开源上手与配图工作流指南 v1.0](https://tools.jackssybin.cn/topics/handraw-studio-open-source/): 从目录准备、环境变量、模型供应商到整篇文章配图和 ZIP 导出，梳理 Handraw Studio 的本地安装、使用流程、校验命令与授权边界。
 - [JavaScript 算法与数据结构学习路线](https://tools.jackssybin.cn/topics/javascript-algorithms-roadmap/): 用 8 周串联复杂度、核心数据结构、经典算法和项目练习，配固定版本源码入口、边界测试与自测清单。
 - [日拱资料馆下载指南：公众号关键字与配对码使用说明](https://tools.jackssybin.cn/topics/tools-download-guide/): 一份真实可用的本站原创指南，帮助读者通过公众号关键字或 6 位配对码获取 Markdown、PDF 和网盘资料。
 - [新手高性价比家常菜谱：8 道量化菜谱](https://tools.jackssybin.cn/topics/howtocook-quick-start/): 从米饭、蒸蛋到鱼、虾和家常菜，按用量、步骤和关键火候整理的 8 道新手菜谱。

@@ -49,6 +49,34 @@
     }
   },
   {
+    "slug": "handraw-studio-open-source",
+    "type": "document",
+    "title": "Handraw Studio 开源上手与配图工作流指南 v1.0",
+    "keyword": "Handraw",
+    "categoryName": "开源 AI 工作流",
+    "categorySlug": "open-source-ai-workflows",
+    "summary": "从目录准备、环境变量、模型供应商到整篇文章配图和 ZIP 导出，梳理 Handraw Studio 的本地安装、使用流程、校验命令与授权边界。",
+    "detail": "面向技术文章、公众号和知识专栏创作者的 Handraw Studio 开源上手指南，覆盖 handraw-studio 与 handraw-style 的目录关系、Node.js 运行要求、多模型密钥配置、个人 IP 参考图、文章封面与正文插图规划、ZIP 导出、本机校验和常见问题。关注公众号“日拱一卒”发送“Handraw”获取 Markdown 和 PDF。",
+    "seoTitle": "Handraw Studio 开源上手与配图工作流指南：本地安装、多模型与文章配图",
+    "seoDescription": "Handraw Studio 开源指南：讲解 handraw-style 目录、环境变量、多模型配置、个人 IP、文章配图规划、ZIP 导出、校验命令和使用边界。",
+    "sourceName": "日拱资料馆原创开源项目指南",
+    "sourceUrl": "https://tools.jackssybin.cn/topics/handraw-studio-open-source/",
+    "licenseName": "本站原创",
+    "licenseUrl": "https://tools.jackssybin.cn/topics/handraw-studio-open-source/",
+    "changeNote": "依据当前工作区中的 handraw-studio 源码、README 和主站实测文章整理，只记录已实现的目录、命令、供应商入口、校验范围与使用边界；模型费用、权限和在线出图效果不做未经验证的承诺。",
+    "original": true,
+    "publishedDate": "2026-12-09",
+    "versionDate": "2026-12-09",
+    "versionLabel": "v1.0（2026-12-09）",
+    "featured": true,
+    "relatedBlog": {
+      "title": "Handraw Studio 开源后的新工作流：个人 IP、多模型与整篇文章配图",
+      "description": "回到主站查看个人 IP、五个模型入口、文章配图规划和 ZIP 导出的实测过程与限制。",
+      "url": "https://jackssybin.cn/articles/2026/12/06/handraw-studio-open-source/",
+      "cta": "查看配套实测文章"
+    }
+  },
+  {
     "slug": "javascript-algorithms-roadmap",
     "type": "document",
     "title": "JavaScript 算法与数据结构学习路线",

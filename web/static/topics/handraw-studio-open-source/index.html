@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Handraw Studio 开源指南：讲解 handraw-style 目录、环境变量、多模型配置、个人 IP、文章配图规划、ZIP 导出、校验命令和使用边界。"><link rel="canonical" href="https://tools.jackssybin.cn/topics/handraw-studio-open-source/">
+<meta property="og:type" content="article"><meta property="og:title" content="Handraw Studio 开源上手与配图工作流指南：本地安装、多模型与文章配图｜日拱资料馆"><meta property="og:description" content="Handraw Studio 开源指南：讲解 handraw-style 目录、环境变量、多模型配置、个人 IP、文章配图规划、ZIP 导出、校验命令和使用边界。"><meta property="og:url" content="https://tools.jackssybin.cn/topics/handraw-studio-open-source/"><meta property="og:image" content="https://tools.jackssybin.cn/assets/topics/handraw-studio-open-source-cover.svg">
+<title>Handraw Studio 开源上手与配图工作流指南：本地安装、多模型与文章配图｜日拱资料馆</title><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/assets/topic.css"><link rel="stylesheet" href="/assets/topic-table.css"><script src="/assets/site.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Handraw Studio 开源上手与配图工作流指南 v1.0", "description": "Handraw Studio 开源指南：讲解 handraw-style 目录、环境变量、多模型配置、个人 IP、文章配图规划、ZIP 导出、校验命令和使用边界。", "datePublished": "2026-12-09T00:00:00+08:00", "dateModified": "2026-12-09T00:00:00+08:00", "inLanguage": "zh-CN", "mainEntityOfPage": "https://tools.jackssybin.cn/topics/handraw-studio-open-source/", "url": "https://tools.jackssybin.cn/topics/handraw-studio-open-source/", "image": ["https://tools.jackssybin.cn/assets/topics/handraw-studio-open-source-cover.svg"], "author": {"@type": "Organization", "name": "日拱资料馆"}, "publisher": {"@type": "Organization", "name": "日拱资料馆"}, "license": "https://tools.jackssybin.cn/topics/handraw-studio-open-source/"}</script></head>
+<body data-resource="handraw-studio-open-source"><header class="site-header"><a class="brand" href="/">日拱资料馆</a><nav><a href="/resources/">全部资料</a><a href="/topics/">专题导读</a><a href="/about.html">关于</a><a href="https://jackssybin.cn/topics/open-source-review.html">开源实测</a><a href="https://jackssybin.cn/services/">服务与合作</a><a href="/life/">人生指南</a></nav></header>
+<main class="shell topic-shell"><section class="topic-hero"><p class="eyebrow">ORIGINAL GUIDE · 本站原创</p><h1>Handraw Studio 开源上手与配图工作流指南 v1.0</h1><p class="lead-text">从目录准备、环境变量、模型供应商到整篇文章配图和 ZIP 导出，梳理 Handraw Studio 的本地安装、使用流程、校验命令与授权边界。</p>
+<img class="topic-cover" src="https://tools.jackssybin.cn/assets/topics/handraw-studio-open-source-cover.svg" alt="Handraw Studio 开源上手与配图工作流指南 v1.0封面" width="800" height="420" decoding="async">
+<div class="actions"><a class="button" href="/download/handraw-studio-open-source/">获取 Markdown / PDF</a><a class="button secondary-light" href="/resources/handraw-studio-open-source/">来源与许可</a></div></section>
+<article class="topic-content"><p>更新日期：2026-12-09。适合需要持续写公众号、博客或知识专栏，并且希望把封面、正文插图、个人 IP 和多模型出图放到同一套本地工作流里的开发者、独立开发者与技术型创作者。</p>
+<p>这份指南对应开源项目 <a href="https://github.com/jackssybin/handraw-studio" target="_blank" rel="noopener noreferrer">jackssybin/handraw-studio</a>。它不是单一的提示词生成器，而是一个把风格库、个人参考图、模型供应商、文章配图规划和 ZIP 导出串起来的本地视觉创作台。项目需要配合 Handraw 风格库使用，模型密钥、生成费用和素材授权仍由使用者自行负责。</p>
+<h2 id="section-1">一、先判断是否适合你</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">判断项</th><th scope="col">适合使用 Handraw Studio</th><th scope="col">需要谨慎或另选方案</th></tr></thead><tbody><tr><td>内容类型</td><td>技术文章、教程、公众号长文、知识专栏、项目复盘</td><td>只需要单张即时头像或纯娱乐图片</td></tr><tr><td>工作方式</td><td>先写文章，再统一规划封面和插图点位</td><td>没有固定内容来源，只想随机找灵感</td></tr><tr><td>资产沉淀</td><td>希望保留个人 IP、风格编号、版式和历史导出</td><td>每次都从零开始，不维护素材库</td></tr><tr><td>模型策略</td><td>希望在统一界面切换多个生图供应商</td><td>只使用某个封闭平台的默认生图入口</td></tr><tr><td>技术接受度</td><td>能运行 Node.js 服务，能配置 .env 和本地目录</td><td>完全不能接受命令行、环境变量或本地服务</td></tr></tbody></table></div>
+<p>项目的核心价值在流程一致性。它把“选风格、定参考图、写提示词、规划整篇文章插图、导出交付包”放在同一界面，减少在多个网页和文档之间复制信息的成本。</p>
+<h2 id="section-2">二、项目组成与目录关系</h2>
+<p>Handraw Studio 本身是 Node.js 服务，当前 package.json 要求 Node.js 18.17 或更高版本。服务入口是 <code>server.js</code>，前端位于 <code>public/</code>，业务模块位于 <code>lib/</code>。</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">路径</th><th scope="col">作用</th></tr></thead><tbody><tr><td><code>server.js</code></td><td>HTTP 服务、静态资源、生图代理、ZIP 导出等 API 入口</td></tr><tr><td><code>lib/catalog.js</code></td><td>读取风格、版式、配色和示例数据</td></tr><tr><td><code>lib/prompt.js</code></td><td>把界面选择和文章上下文编译成模型提示词</td></tr><tr><td><code>lib/providers.js</code></td><td>多模型供应商适配，统一不同平台的请求差异</td></tr><tr><td><code>lib/planner.js</code></td><td>根据文章结构规划封面和正文插图点位</td></tr><tr><td><code>lib/exporter.js</code></td><td>组织图片、提示词和导出文件</td></tr><tr><td><code>public/</code></td><td>浏览器界面、交互脚本和样式</td></tr><tr><td><code>scripts/validate-catalog.cjs</code></td><td>风格库目录和元数据校验</td></tr><tr><td><code>storage/</code></td><td>本机生成图片、角色、导出和历史记录，已被 Git 忽略</td></tr></tbody></table></div>
+<p>运行时需要两个同级目录。一个是 <code>handraw-studio/</code>，另一个是 <code>handraw-style/</code>。服务通过 <code>HANDRAW_ROOT=../handraw-style</code> 找到风格库。只 clone 主项目而没有准备风格库时，界面能启动，但风格、版式和示例数据不会完整。</p>
+<h2 id="section-3">三、最小安装路径</h2>
+<p>先准备两个目录。以下命令以 <code>pic/</code> 作为父目录。</p>
+<pre><code>git clone https://github.com/jackssybin/handraw-studio.git
+git clone https://github.com/yang0/handraw-style.git
+cd handraw-studio
+Copy-Item .env.example .env
+npm start</code></pre>
+<p>服务启动后访问本机地址。</p>
+<pre><code>http://127.0.0.1:4173</code></pre>
+<p>如果你使用当前工作区的目录结构，路径已经满足项目约定。</p>
+<pre><code>pic/
+├── handraw-studio/   # 本项目，独立 Git 仓库
+└── handraw-style/    # Handraw 风格库数据，不作为 handraw-studio 的子目录</code></pre>
+<h2 id="section-4">四、环境变量与模型配置</h2>
+<p><code>.env</code> 只保存在本机，不应提交到 Git。需要按实际供应商填写 API 密钥、接口地址和默认模型。不同供应商的请求格式、错误码和限流策略不同，统一界面只负责适配入口，不会消除平台差异。</p>
+<p>配置前先确认四件事。</p>
+<ol><li>密钥属于本人或当前团队，并且没有写进公开文档。</li><li>账户有可用额度，出图费用按供应商实际计费。</li><li>网络可以访问对应 API，代理和防火墙规则已经验证。</li><li>生成内容的使用场景符合模型供应商条款和素材授权要求。</li></ol>
+<p>不要把 <code>.env</code>、<code>storage/</code>、个人参考图或包含密钥的排错日志放进仓库。项目的 <code>.gitignore</code> 已经覆盖主要运行时文件，新增私有素材时仍要单独检查 Git 状态。</p>
+<h2 id="section-5">五、一篇文章的推荐工作流</h2>
+<h3 id="section-6">1. 先确定文章骨架</h3>
+<p>先准备标题、目标读者、核心段落和希望读者记住的结论。不要先批量生成图片，再把图片硬塞进文章。配图应该服务段落信息，而不是打断阅读。</p>
+<p>一篇技术文章通常可以先规划四类图。</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">图位</th><th scope="col">目的</th><th scope="col">常见形式</th></tr></thead><tbody><tr><td>封面</td><td>建立主题和阅读预期</td><td>主视觉、标题型封面、人物或工具组合</td></tr><tr><td>概念图</td><td>解释抽象概念</td><td>流程图、分层图、对比图</td></tr><tr><td>操作图</td><td>展示步骤或界面</td><td>分镜、卡片、局部界面示意</td></tr><tr><td>总结图</td><td>帮助收藏和转发</td><td>清单、矩阵、关键结论卡</td></tr></tbody></table></div>
+<h3 id="section-7">2. 固定个人 IP 和视觉约束</h3>
+<p>在个人 IP 设定中写清角色身份、外观、服饰、色彩和不能改变的特征。参考图应使用有权使用的人物图或虚拟角色图。每次生成都要保留同一组身份约束，避免同一篇文章里的人物脸型、服装和年龄漂移。</p>
+<h3 id="section-8">3. 选择风格、版式和配色</h3>
+<p>先选与文章语气匹配的风格，再选版式。技术教程优先保证信息可读，不要为了视觉复杂而牺牲文字和箭头的清晰度。配色一旦确定，整篇文章尽量保持同一主色和辅助色。</p>
+<h3 id="section-9">4. 让规划器生成图位建议</h3>
+<p>把文章正文或结构化大纲交给规划器后，重点检查三个问题。</p>
+<ul><li>图位是否重复表达同一段信息。</li><li>必要的公式、命令、数字和限制条件是否被保留。</li><li>图片是否承担了文字无法清楚表达的信息。</li></ul>
+<p>规划结果是初稿，不应无条件接受。涉及价格、性能、许可证、安全边界的内容，要回到原始文档或实测记录核对。</p>
+<h3 id="section-10">5. 分模型生成并保留提示词</h3>
+<p>同一图位可以用不同模型试生成。保留每次提示词、模型名称和结果，便于比较成本、稳定性和风格还原度。不要只保存最终图片，否则后续复现和修改会缺少上下文。</p>
+<h3 id="section-11">6. 导出 ZIP 并做发布前检查</h3>
+<p>导出包应包含文章配图、对应提示词和必要的元数据。发布前至少检查文件能否正常打开、图片比例是否符合平台、中文文字是否乱码、封面标题是否截断，以及是否误包含私有参考图。</p>
+<h2 id="section-12">六、本机校验命令</h2>
+<p>在 <code>handraw-studio/</code> 目录执行语法检查。</p>
+<pre><code>npm run check</code></pre>
+<p>校验风格库目录和元数据。</p>
+<pre><code>npm run validate:catalog</code></pre>
+<p>这两个命令适合在修改服务代码、调整前端脚本或更新风格库后执行。它们能发现 JavaScript 语法错误和目录数据问题，但不能证明生成图片一定符合审美预期，也不能替代人工授权审查。</p>
+<h2 id="section-13">七、常见问题与处理</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">现象</th><th scope="col">优先检查</th><th scope="col">处理方式</th></tr></thead><tbody><tr><td>页面能打开但没有风格数据</td><td><code>HANDRAW_ROOT</code> 和同级目录</td><td>确认 <code>handraw-style/</code> 与 <code>handraw-studio/</code> 同级</td></tr><tr><td>API 返回鉴权错误</td><td><code>.env</code> 密钥和供应商配置</td><td>重新读取供应商文档，检查密钥、Base URL 和模型名</td></tr><tr><td>生成速度不稳定</td><td>网络、代理、供应商限流</td><td>保留请求时间和错误信息，降低并发或切换供应商</td></tr><tr><td>人物外观不一致</td><td>参考图和身份描述</td><td>固化角色约束，减少无关风格词，必要时重新生成参考图</td></tr><tr><td>中文文字出错</td><td>模型文字能力和版式复杂度</td><td>减少图内文字，把长句放到正文或后期排版</td></tr><tr><td>ZIP 缺少文件</td><td>生成历史和导出选择</td><td>检查 storage 中的图片状态，重新选择图位后导出</td></tr></tbody></table></div>
+<h2 id="section-14">八、使用边界</h2>
+<p>Handraw Studio 可以提高配图流程的一致性，但不能替代事实核查、版权判断和平台审核。开源代码可以按许可证二次开发，生成图片、字体、参考人物和第三方素材的使用权仍要逐项确认。</p>
+<p>项目适合搭建个人或小团队的可控创作流水线。对于强合规行业、客户肖像、商用广告和包含敏感数据的内部文档，应先确认数据是否允许发送给第三方模型，再决定使用本地模型还是云端供应商。</p>
+<h2 id="section-15">九、最小验收清单</h2>
+<p>完成一次本地试运行后，可以按下面的清单验收。</p>
+<ul><li><code>handraw-studio/</code> 与 <code>handraw-style/</code> 位于同级目录。</li><li><code>.env</code> 已从 <code>.env.example</code> 复制并填写有效配置。</li><li>浏览器可以打开 <code>http://127.0.0.1:4173</code>。</li><li>至少一个模型供应商可以完成测试出图。</li><li>能创建或选择个人 IP 参考图。</li><li>能为一篇文章生成多个图位建议。</li><li>能导出包含图片和提示词的 ZIP。</li><li><code>npm run check</code> 通过。</li><li><code>npm run validate:catalog</code> 通过。</li><li>Git 状态中没有 <code>.env</code>、<code>storage/</code> 或私有图片。</li></ul>
+<p>项目地址：<a href="https://github.com/jackssybin/handraw-studio" target="_blank" rel="noopener noreferrer">https://github.com/jackssybin/handraw-studio</a></p>
+<p>配套主站文章：<a href="https://jackssybin.cn/articles/2026/12/06/handraw-studio-open-source/" target="_blank" rel="noopener noreferrer">Handraw Studio 开源后的新工作流：个人 IP、多模型与整篇文章配图</a></p></article><section class="topic-download"><h2>离线保存这份精选导览</h2><p>关注公众号「日拱一卒」，发送口令「Handraw」，按提示验证后下载 Markdown 或 PDF。</p><a class="button" href="/download/handraw-studio-open-source/">前往下载</a></section><section class="topic-related-blog"><h2>继续阅读实战教程</h2>
+<p><strong>Handraw Studio 开源后的新工作流：个人 IP、多模型与整篇文章配图</strong></p><p>回到主站查看个人 IP、五个模型入口、文章配图规划和 ZIP 导出的实测过程与限制。</p>
+<a class="button secondary-light" href="https://jackssybin.cn/articles/2026/12/06/handraw-studio-open-source/" target="_blank" rel="noopener noreferrer">查看配套实测文章</a></section></main>
+<footer class="site-footer">真跑通，才推荐 · 来源与许可见各资料页</footer></body></html>
