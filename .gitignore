@@ -21,9 +21,12 @@ tools-backup
 # ---------------------------------------------------------------------------
 # 已迁出本仓库的内容（统一放在上级 ../other/，不是 tools 站的一部分）
 # ---------------------------------------------------------------------------
-# 跨站 / 运维文档：linuxOper.md、currentTask.md、improvSeoGeo.md、
-# dailyUpdateLog.md、twoWebInteraction.md、jackssybinMainWebOperator.md、
+# 跨站 / 运维文档：currentTask.md、dailyUpdateLog.md、
+# twoWebInteraction.md、jackssybinMainWebOperator.md、
 # 合并版 README、docs/12、docs/13 与知乎采集素材，均已移到 ../other/。
+#
+# 注意：linuxOper.md 与 improveSeoGeo.md 例外——它们现已按站点拆分，
+# 本仓库各存一份「资料馆专属」版本，只在本机留存（见文件末尾忽略规则）。
 # 本仓库只保留 tools 站自身的源码与文档。
 .workbuddy/
 imgs/
@@ -36,11 +39,9 @@ zhihu_1991065489661771791_*.html
 你们都在用AI做什么呢_*.html
 cards_1991065489661771791.json
 
-# 生产环境信息（内容已移到 ../other/，此处保留规则防止误提交）
-linuxOper.md
+# 生产环境信息（跨站合并版已移到 ../other/，此处保留规则防止误提交）
 dailyUpdateLog.md
 currentTask.md
-improvSeoGeo.md
 docs/07-第一阶段部署与验收.md
 docs/08-公众号配置手册.md
 docs/10-系统运维手册.md
@@ -65,3 +66,11 @@ Thumbs.db
 .vscode/
 __pycache__/
 *.py[cod]
+
+# ---------------------------------------------------------------------------
+# 本站点专属操作 / SEO-GEO 记录：只在本机留存，不上传 Git
+# ---------------------------------------------------------------------------
+# 这两份是按站点拆分后的「资料馆专属」版本；拆分前的跨站合并版
+# 仍在 ../other/ 下。后续只在本文件追加本站记录。
+linuxOper.md
+improveSeoGeo.md

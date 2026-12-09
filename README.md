@@ -1,11 +1,16 @@
 # 日拱资料馆（tools.jackssybin.cn）
 
+> 工作区总说明在**上一级父目录**的 `README.md`（四个根目录的用途、每个文件的作用、
+> `other/` 可删除清单）。该总说明只存在于本机四目录工作区，不属于本仓库；
+> 单独 clone 本仓库时请以本文件为准。
+
 Go 1.25 + SQLite + 原生 HTML/CSS/JavaScript 实现的资料站，负责资源管理、公开专题、
 公众号验证、文件/网盘交付、统计和运维命令。单二进制部署，Nginx 反代，systemd 托管。
 
 本目录是**独立 Git 仓库**，remote 为 `jackssybin/jackssybintools`。
-同级还有 `jackssybin/`（主站 Hugo 仓库）、`pic/`（Handraw Studio）、`other/`（跨站文档与归档），
-四个目录互不嵌套、各自独立。
+同级的 `jackssybin/`（主站 Hugo 仓库）与 `pic/handraw-studio/`（Handraw Studio）也各有独立
+`.git`；`pic/handraw-style/` 是后者的上游数据目录（不带 git）；`other/` 是不入 git 的归档区。
+四个目录互不嵌套、互不影响。
 
 ## 内容如何流动
 
