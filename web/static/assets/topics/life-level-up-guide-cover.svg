@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420" role="img" aria-labelledby="title desc">
+<title id="title">人生进阶指南：低谷恢复与重新学习的实践导航</title><desc id="desc">日拱资料馆精选专题封面</desc>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#102a43"/><stop offset="1" stop-color="#155eef"/></linearGradient></defs>
+<style>text{font-family:"Microsoft YaHei",sans-serif;fill:#fff}.title{font-size:34px;font-weight:700}.label{font-size:18px;letter-spacing:2px;fill:#bcd7ff}.foot{font-size:16px;fill:#d9e8ff}</style>
+<rect width="800" height="420" rx="28" fill="url(#g)"/><circle cx="700" cy="68" r="128" fill="#fff" opacity=".07"/><circle cx="730" cy="365" r="180" fill="#fff" opacity=".05"/>
+<text x="64" y="82" class="label">日拱资料馆 · 精选专题</text><text x="64" y="178" class="title">人生进阶指南：低谷恢复与重新学习的实</text><text x="64" y="230" class="title">践导航</text><text x="64" y="372" class="foot">固定版本 · 来源与许可说明 · Markdown / PDF</text></svg>

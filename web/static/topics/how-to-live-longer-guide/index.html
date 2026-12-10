@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="HowToLiveLonger 中文导览，讲清研究记录的人群、设计、效应、置信区间和局限，附阅读顺序、自测清单与 AI Skill 边界，不替代医疗建议。"><link rel="canonical" href="https://tools.jackssybin.cn/topics/how-to-live-longer-guide/">
+<meta property="og:type" content="article"><meta property="og:title" content="程序员延寿指南怎么读：64 条健康研究的证据与使用边界｜日拱资料馆"><meta property="og:description" content="HowToLiveLonger 中文导览，讲清研究记录的人群、设计、效应、置信区间和局限，附阅读顺序、自测清单与 AI Skill 边界，不替代医疗建议。"><meta property="og:url" content="https://tools.jackssybin.cn/topics/how-to-live-longer-guide/"><meta property="og:image" content="https://tools.jackssybin.cn/assets/topics/how-to-live-longer-guide-cover.svg">
+<title>程序员延寿指南怎么读：64 条健康研究的证据与使用边界｜日拱资料馆</title><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/assets/topic.css"><link rel="stylesheet" href="/assets/topic-table.css"><script src="/assets/site.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "程序员延寿指南：带论文出处的健康习惯导览", "description": "HowToLiveLonger 中文导览，讲清研究记录的人群、设计、效应、置信区间和局限，附阅读顺序、自测清单与 AI Skill 边界，不替代医疗建议。", "datePublished": "2026-12-10T00:00:00+08:00", "dateModified": "2026-12-10T00:00:00+08:00", "inLanguage": "zh-CN", "mainEntityOfPage": "https://tools.jackssybin.cn/topics/how-to-live-longer-guide/", "url": "https://tools.jackssybin.cn/topics/how-to-live-longer-guide/", "image": ["https://tools.jackssybin.cn/assets/topics/how-to-live-longer-guide-cover.svg"], "author": {"@type": "Organization", "name": "日拱资料馆"}, "publisher": {"@type": "Organization", "name": "日拱资料馆"}, "license": "https://github.com/geekan/HowToLiveLonger/blob/5637cbc7f6093d5556df9874855e3b7fc30cc120/LICENSE", "isBasedOn": "https://github.com/geekan/HowToLiveLonger/tree/5637cbc7f6093d5556df9874855e3b7fc30cc120"}</script></head>
+<body data-resource="how-to-live-longer-guide"><header class="site-header"><a class="brand" href="/">日拱资料馆</a><nav><a href="/resources/">全部资料</a><a href="/topics/">专题导读</a><a href="/about.html">关于</a><a href="https://jackssybin.cn/topics/open-source-review.html">开源实测</a><a href="https://jackssybin.cn/services/">服务与合作</a><a href="/life/">人生指南</a></nav></header>
+<main class="shell topic-shell"><section class="topic-hero"><p class="eyebrow">CURATED GUIDE · 固定上游版本</p><h1>程序员延寿指南：带论文出处的健康习惯导览</h1><p class="lead-text">基于 HowToLiveLonger 固定版本的原创导览，讲清 64 条研究记录的证据字段、阅读顺序和健康建议边界。</p>
+<img class="topic-cover" src="https://tools.jackssybin.cn/assets/topics/how-to-live-longer-guide-cover.svg" alt="程序员延寿指南：带论文出处的健康习惯导览封面" width="800" height="420" decoding="async">
+<div class="actions"><a class="button" href="/download/how-to-live-longer-guide/">获取 Markdown / PDF</a><a class="button secondary-light" href="/resources/how-to-live-longer-guide/">来源与许可</a></div></section>
+<article class="topic-content"><p>这是一份基于 <a href="https://github.com/geekan/HowToLiveLonger/tree/5637cbc7f6093d5556df9874855e3b7fc30cc120" target="_blank" rel="noopener noreferrer">HowToLiveLonger 固定版本</a> 的原创中文导览，说明这份资料的结构、证据标注方式和使用顺序，不复制其中的研究结论与论文段落。固定版本：<code>5637cbc7f6093d5556df9874855e3b7fc30cc120</code>。</p>
+<h2 id="section-1">这份资料解决什么问题</h2>
+<p>健康建议常见的问题是只有结论、没有出处，或者把观察性研究讲成个人因果效应。HowToLiveLonger 把饮食、运动、睡眠和日常习惯整理成 64 条研究记录，并为每条附上原始论文入口、研究人群、研究设计和局限，目标是让读者先看到证据，再决定是否调整习惯。</p>
+<p>固定版本中，研究数据集中在 <code>data/evidence.json</code>，包含 64 条记录和 74 条引用。记录按“输入、输出、上下文”三类组织，并给出实用等级，但作者在数据说明中明确指出该等级不是正式的 GRADE 评级，多个因素的风险比也不能直接相乘。</p>
+<h2 id="section-2">怎样读一条记录</h2>
+<p>建议按固定字段顺序阅读，而不是只看结论句。</p>
+<ul><li><strong>因素与结论</strong>：先确认它讨论的具体行为，例如某类食物、运动量或睡眠方式，避免把泛化建议套到自己身上。</li><li><strong>研究设计与人群</strong>：区分随机对照研究、队列研究和观察性关联。样本所在地区、年龄和随访时间决定结论能否迁移。</li><li><strong>效应与置信区间</strong>：关注区间方向和宽度，而不是只记住一个点估计。</li><li><strong>局限与适用条件</strong>：存在冲突证据、仅元数据可读或样本特殊时，记录会保留说明，这部分应和结论一起读。</li><li><strong>行动建议</strong>：把它当作和医生沟通的线索，而不是替代诊断或治疗的处方。</li></ul>
+<h2 id="section-3">三个阅读入口</h2>
+<ol><li><strong>从日常习惯切入</strong>：先读饮食、运动、睡眠中自己最容易调整的一类，一次只改一个变量，持续记录后再评估。</li><li><strong>从证据强度切入</strong>：优先比较研究设计更稳、局限说明更清楚的条目，对只有单次观察关联的内容保持保留。</li><li><strong>从原始论文切入</strong>：对准备长期执行的建议，沿引用回到 PubMed、Europe PMC 或 PMC 的原文，核对样本、剂量和随访条件。</li></ol>
+<h2 id="section-4">配套 AI Skill 的边界</h2>
+<p>仓库提供 <code>howtolivelonger</code> Skill，可通过 <code>npx skills add geekan/HowToLiveLonger --skill howtolivelonger</code> 安装。它读取研究 JSON 后回答问题，并附上来源，适合做资料检索和论文定位。</p>
+<p>使用这个 Skill 时仍要守住两条边界。它依据的是仓库固定版本内的研究记录，不掌握你的体检结果和病史。它能解释研究里的人群和效应，不能替代医生针对个体的诊断。涉及疾病、用药或明显症状时，应把输出作为问诊准备材料。</p>
+<h2 id="section-5">适合与不适合的读者</h2>
+<ul><li>适合想用证据而不是传闻管理作息、饮食和运动的人，也适合需要快速定位原始论文的读者。</li><li>适合把它当作健康知识库，配合可穿戴设备记录和定期体检一起使用。</li><li>不适合寻找具体疾病治疗方案、药物剂量或紧急医疗处理的人。</li><li>不适合期望一份清单立刻产生效果的人，习惯调整需要时间和持续复测。</li></ul>
+<h2 id="section-6">使用这份资料的检查清单</h2>
+<ul><li>记录当前一项可量化习惯，例如睡眠时长、每周运动次数或某类食物频率。</li><li>选择一条研究记录，写下它的研究设计、人群和主要局限。</li><li>设定四周后可观察的指标，只调整一个变量。</li><li>把准备执行的建议和原始论文链接保存下来，体检或就诊时带去核对。</li><li>出现持续不适或异常指标时停止自我试验，优先寻求专业医疗意见。</li></ul>
+<h2 id="section-7">来源、版本与许可</h2>
+<ul><li>上游项目：<a href="https://github.com/geekan/HowToLiveLonger/tree/5637cbc7f6093d5556df9874855e3b7fc30cc120" target="_blank" rel="noopener noreferrer">geekan/HowToLiveLonger</a>。</li><li>固定 Commit：<code>5637cbc7f6093d5556df9874855e3b7fc30cc120</code>。</li><li>上游许可：<a href="https://github.com/geekan/HowToLiveLonger/blob/5637cbc7f6093d5556df9874855e3b7fc30cc120/LICENSE" target="_blank" rel="noopener noreferrer">The Unlicense</a>，作品已投入公共领域，可自由使用、修改和分发。</li><li>本导览为本站原创，仅描述资料结构与使用方法，未复制研究正文或论文内容。文中涉及的健康信息不构成医疗建议。</li></ul></article><section class="topic-download"><h2>离线保存这份精选导览</h2><p>关注公众号「日拱一卒」，发送口令「延寿指南」，按提示验证后下载 Markdown 或 PDF。</p><a class="button" href="/download/how-to-live-longer-guide/">前往下载</a></section></main>
+<footer class="site-footer">真跑通，才推荐 · 来源与许可见各资料页</footer></body></html>

@@ -34,6 +34,11 @@
 - [计算机系统基础：组成、操作系统与网络](https://tools.jackssybin.cn/topics/cs-systems-foundations/): 串联 Nand2Tetris、OSTEP 与计算机网络，用分层实验解释程序、操作系统和网络如何协作。
 - [OSSU 最终项目：方向选择与作品集验收清单](https://tools.jackssybin.cn/topics/ossu-final-project-guide/): 把 OSSU Final project 转成方向筛选、六个项目里程碑和公开作品集验收清单。
 - [计算机科学自学路线：阶段与先修图](https://tools.jackssybin.cn/topics/computer-science-roadmap/): 将 OSSU 课程体系整理成工具、编程、系统、算法、进阶与最终项目的阶段地图和时间预算。
+- [程序员延寿指南：带论文出处的健康习惯导览](https://tools.jackssybin.cn/topics/how-to-live-longer-guide/): 基于 HowToLiveLonger 固定版本的原创导览，讲清 64 条研究记录的证据字段、阅读顺序和健康建议边界。
+- [投资入门指南：美股、期权与加密货币的阅读路径](https://tools.jackssybin.cn/topics/investing-for-beginners-guide/): 基于 investing-for-beginners 固定版本的原创导航，梳理美股、期权、加密货币三条主线的阅读顺序和风险核对项。
+- [狗头军师：恋爱关系分析 Skill 的使用与边界](https://tools.jackssybin.cn/topics/goutoujunshi-relationship-skill/): 基于 goutoujunshi 固定版本的原创使用导览，讲清关系分析流程、聊天证据分级、长期记忆和隐私边界。
+- [人情世故指南：大学生与职场新人的场景导航](https://tools.jackssybin.cn/topics/how-to-get-along-guide/): 基于 HowToGetAlong 固定版本的原创导航，梳理 10 章 77 条经验建议对应的校园、职场、金钱和关系场景。
+- [人生进阶指南：低谷恢复与重新学习的实践导航](https://tools.jackssybin.cn/topics/life-level-up-guide/): 基于 byoungd/up 固定版本的原创导航，梳理中英双语书稿的恢复主线、阅读入口、九十天实践和双许可边界。
 
 ## 独立生活资料
 
